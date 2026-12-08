@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 320">
+  <rect width="200" height="320" rx="14" fill="#14101f"/>
+  <rect x="8" y="8" width="184" height="304" rx="10" fill="none" stroke="#c9a54b" stroke-width="2"/>
+  <rect x="16" y="16" width="168" height="288" rx="7" fill="none" stroke="#c9a54b" stroke-width="0.8" stroke-dasharray="3 3"/>
+  <!-- 달 -->
+  <circle cx="100" cy="120" r="62" fill="#2a2145" stroke="#c9a54b" stroke-width="1.5"/>
+  <!-- 고양이 몸 -->
+  <path d="M60 250 C55 190 80 165 100 165 C120 165 145 190 140 250 Z" fill="#050408"/>
+  <!-- 꼬리 -->
+  <path d="M138 245 C175 245 178 200 160 195" fill="none" stroke="#050408" stroke-width="9" stroke-linecap="round"/>
+  <!-- 머리 -->
+  <path d="M70 140 L72 100 L88 118 Q100 114 112 118 L128 100 L130 140 Q130 172 100 172 Q70 172 70 140 Z" fill="#050408"/>
+  <!-- 눈 -->
+  <ellipse cx="88" cy="140" rx="6" ry="7" fill="#f2c94c"/>
+  <ellipse cx="112" cy="140" rx="6" ry="7" fill="#f2c94c"/>
+  <ellipse cx="88" cy="140" rx="1.8" ry="6" fill="#050408"/>
+  <ellipse cx="112" cy="140" rx="1.8" ry="6" fill="#050408"/>
+  <!-- 코, 수염 -->
+  <path d="M97 152 L103 152 L100 156 Z" fill="#d98aa0"/>
+  <g stroke="#c9a54b" stroke-width="0.8" opacity="0.8">
+    <line x1="68" y1="152" x2="88" y2="154"/><line x1="68" y1="160" x2="88" y2="158"/>
+    <line x1="132" y1="152" x2="112" y2="154"/><line x1="132" y1="160" x2="112" y2="158"/>
+  </g>
+  <!-- 별 -->
+  <g fill="#c9a54b">
+    <circle cx="40" cy="50" r="2"/><circle cx="165" cy="60" r="2.5"/><circle cx="150" cy="35" r="1.5"/>
+    <circle cx="30" cy="280" r="2"/><circle cx="170" cy="285" r="2"/><circle cx="55" cy="35" r="1.5"/>
+  </g>
+</svg>

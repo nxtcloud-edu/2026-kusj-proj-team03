@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 320">
+<rect width="200" height="320" rx="14" fill="#f3e9d2"/>
+<rect x="6" y="6" width="188" height="308" rx="10" fill="none" stroke="#c9a54b" stroke-width="2"/>
+<text x="100" y="30" font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="18" font-weight="bold" fill="#14101f" text-anchor="middle">VIII</text>
+<rect x="20" y="40" width="160" height="230" rx="6" fill="#2a2145" stroke="#14101f" stroke-width="1.5"/>
+<svg x="20" y="40" width="160" height="230" viewBox="20 40 160 230" overflow="hidden"><text x="100" y="78" font-size="26" text-anchor="middle" fill="#c9a54b">∞</text><ellipse cx="100" cy="225" rx="50" ry="30" fill="#e8c06a"/><circle cx="55" cy="205" r="22" fill="#e8c06a"/><g transform="translate(110,205) scale(1.1)">
+<path d="M-24 0 C-26 -28 -12 -44 0 -44 C12 -44 26 -28 24 0Z" fill="#6b3b8a" stroke="#14101f" stroke-width="1"/>
+<circle cy="-54" r="11" fill="#f0cfa8" stroke="#14101f" stroke-width="0.8"/>
+<path d="M-11 -56 Q0 -74 11 -56 Q8 -63 0 -63 Q-8 -63 -11 -56Z" fill="#3a2a1a"/></g><circle cx="130" cy="130" r="6" fill="#fff"/></svg>
+<text x="100" y="298" font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="16" font-weight="bold" fill="#14101f" text-anchor="middle">힘</text>
+</svg>
