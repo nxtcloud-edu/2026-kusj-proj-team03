@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 236" preserveAspectRatio="none">
-  <rect x="2" y="2" width="146" height="232" rx="6" fill="#222234" stroke="#e0c086" stroke-width="1.5"/>
-  <rect x="8" y="8" width="134" height="220" rx="3" fill="none" stroke="#90784e" stroke-width=".7"/>
-  <path d="M75 29 132 112 75 195 18 112Z" fill="none" stroke="#90784e" stroke-width=".8"/>
-  <circle cx="75" cy="112" r="47" fill="none" stroke="#b39966"/>
-  <circle cx="75" cy="112" r="39" fill="none" stroke="#90784e" stroke-dasharray="2 4"/>
-  <path d="M75 68 84 103 120 112 84 121 75 156 66 121 30 112 66 103Z" fill="#e8c889"/>
-  <circle cx="75" cy="112" r="8" fill="#232234"/>
-  <text x="75" y="23" text-anchor="middle" fill="#e8c889" font-family="Georgia, serif" font-size="10">✦</text>
-  <text x="75" y="211" text-anchor="middle" font-family="Georgia, serif" font-size="10" fill="#e8c889">TAROT.GG</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 250" preserveAspectRatio="none">
+  <rect x="2" y="2" width="146" height="246" rx="6" fill="#222234" stroke="#e0c086" stroke-width="1.5"/>
+  <rect x="8" y="8" width="134" height="234" rx="3" fill="none" stroke="#90784e" stroke-width=".7"/>
+  <path d="M75 36 132 125 75 214 18 125Z" fill="none" stroke="#90784e" stroke-width=".8"/>
+  <circle cx="75" cy="125" r="47" fill="none" stroke="#b39966"/>
+  <circle cx="75" cy="125" r="39" fill="none" stroke="#90784e" stroke-dasharray="2 4"/>
+  <path d="M75 81 84 116 120 125 84 134 75 169 66 134 30 125 66 116Z" fill="#e8c889"/>
+  <circle cx="75" cy="125" r="8" fill="#232234"/>
+  <text x="75" y="25" text-anchor="middle" fill="#e8c889" font-family="Georgia, serif" font-size="10">✦</text>
+  <text x="75" y="228" text-anchor="middle" font-family="Georgia, serif" font-size="10" fill="#e8c889">TAROT.GG</text>
 </svg>

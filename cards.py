@@ -1,4 +1,5 @@
 """라이더-웨이트 78장 데이터."""
+from pathlib import Path
 
 MAJOR = [
     ("바보", "새로운 시작, 자유, 모험", "무모함, 망설임"),
@@ -70,3 +71,25 @@ def build_deck():
 
 DECK = build_deck()
 assert len(DECK) == 78
+
+# 카드 이미지: static/cards/{폴더}/{번호}_{이름}.{jpg|jpeg|png|webp}
+# 메이저는 00_Major의 00~21, 마이너는 슈트 폴더의 01(에이스)~14(왕).
+CARD_DIR = Path(__file__).parent / "static" / "cards"
+FOLDERS = ["00_Major", "01_Wands", "02_Cups", "03_Swords", "04_Pentacles"]
+IMAGE_EXTS = (".jpg", ".jpeg", ".png", ".webp")
+
+
+def _find_image(folder: str, num: int) -> Path | None:
+    matches = sorted(p for p in (CARD_DIR / folder).glob(f"{num:02d}_*") if p.suffix.lower() in IMAGE_EXTS)
+    return matches[0] if matches else None
+
+
+def card_image(card_id: int) -> Path | None:
+    if card_id < 22:
+        return _find_image(FOLDERS[0], card_id)
+    suit, rank = divmod(card_id - 22, 14)
+    return _find_image(FOLDERS[suit + 1], rank + 1)
+
+
+CARD_IMAGES = {c["id"]: card_image(c["id"]) for c in DECK}
+MISSING_IMAGES = [i for i, p in CARD_IMAGES.items() if p is None]

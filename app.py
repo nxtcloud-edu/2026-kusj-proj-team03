@@ -6,12 +6,13 @@ from collections import defaultdict, deque
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import FileResponse, HTMLResponse
+from fastapi.responses import FileResponse, HTMLResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 import llm
 from cards import DECK
+from cards import card_image as find_card_image
 from quiz import GRACE_MS, LIMIT_MS, QUESTIONS, TIERS, tier_index
 from reading import QUESTS, TOPICS, build_reading, master_line
 from store import create_session, get_session, load_share, save_share
@@ -237,10 +238,26 @@ img{{width:200px;border-radius:12px;box-shadow:0 20px 40px #000a}}.t{{color:#d8b
 .r{{max-width:520px;margin:18px auto;line-height:1.8;font-size:1.1rem}}a{{color:#15112a;background:#d8b46a;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:700}}
 small{{display:block;margin-top:28px;color:#a49bb8}}</style></head><body>
 <div class="t">{e(tier['name'])}</div><div>{e(tier['title'])} · {r['score']}/10 · {e(TOPICS[r['topic']][0])}</div><br>
-<img src="/static/cards/{card['id']}.svg" alt="{e(card['name'])}"{flip}>
+<img src="/cards/{card['id']}" alt="{e(card['name'])}"{flip}>
 <h2>{e(card['name'])} ({d})</h2><p class="r">{e(r['reading'])}</p>
 <a href="/">나도 티어 확인하기 →</a>
 <small>오락과 자기 성찰을 위한 콘텐츠입니다. 실제 미래를 예측하지 않으며 지능과 무관합니다.</small></body></html>"""
+
+@app.get("/cards/{card_id}")
+def card_image(card_id: int, request: Request):
+    """카드 번호(0~77)로 앞면 이미지를 돌려준다. 파일이 없으면 뒷면을 대신 보낸다."""
+    if not 0 <= card_id < len(DECK):
+        raise HTTPException(404, "없는 카드입니다.")
+    # 요청마다 찾아서 서버 실행 중에 사진을 바꿔도 반영된다.
+    path = find_card_image(card_id) or BASE / "static" / "card-back.svg"
+    st = path.stat()
+    etag = f'"{st.st_mtime_ns:x}-{st.st_size:x}"'
+    # no-cache: 브라우저가 저장은 하되 매번 바뀌었는지 확인한다. 안 바뀌었으면 304로 본문 없이 응답.
+    headers = {"Cache-Control": "no-cache", "ETag": etag}
+    if request.headers.get("if-none-match") == etag:
+        return Response(status_code=304, headers=headers)
+    return FileResponse(path, headers=headers)
+
 
 @app.get("/")
 def index():
