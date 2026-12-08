@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 320">
-<rect width="200" height="320" rx="14" fill="#f3e9d2"/>
-<rect x="6" y="6" width="188" height="308" rx="10" fill="none" stroke="#c9a54b" stroke-width="2"/>
-<text x="100" y="30" font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="18" font-weight="bold" fill="#14101f" text-anchor="middle">3</text>
-<rect x="20" y="40" width="160" height="230" rx="6" fill="#b9c3d1" stroke="#14101f" stroke-width="1.5"/>
-<svg x="20" y="40" width="160" height="230" viewBox="20 40 160 230" overflow="hidden"><g transform="translate(100,90) rotate(0) scale(1.1)"><path d="M0 -40 L6 -30 V12 H-6 V-30Z" fill="#cfd6df" stroke="#14101f" stroke-width="1.5"/><rect x="-14" y="12" width="28" height="5" rx="2" fill="#a07a2c" stroke="#14101f" stroke-width="1"/><rect x="-3" y="17" width="6" height="14" fill="#6b4a1a"/></g><g transform="translate(100,155) rotate(0) scale(1.1)"><path d="M0 -40 L6 -30 V12 H-6 V-30Z" fill="#cfd6df" stroke="#14101f" stroke-width="1.5"/><rect x="-14" y="12" width="28" height="5" rx="2" fill="#a07a2c" stroke="#14101f" stroke-width="1"/><rect x="-3" y="17" width="6" height="14" fill="#6b4a1a"/></g><g transform="translate(100,220) rotate(0) scale(1.1)"><path d="M0 -40 L6 -30 V12 H-6 V-30Z" fill="#cfd6df" stroke="#14101f" stroke-width="1.5"/><rect x="-14" y="12" width="28" height="5" rx="2" fill="#a07a2c" stroke="#14101f" stroke-width="1"/><rect x="-3" y="17" width="6" height="14" fill="#6b4a1a"/></g></svg>
-<text x="100" y="298" font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="16" font-weight="bold" fill="#14101f" text-anchor="middle">소드 3</text>
-</svg>
