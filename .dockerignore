@@ -1,5 +1,7 @@
-__pycache__/
-*.pyc
-.venv/
+.venv
 .env
-.git
+__pycache__
+data
+*.log
+*.png
+_e2e.py
