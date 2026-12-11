@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <!-- 캐릭터 이미지가 없을 때 쓰는 기본 장면. 인물은 왼쪽, 오른쪽은 카드 놓을 자리 -->
+  <defs>
+    <radialGradient id="room" cx="35%" cy="35%" r="85%">
+      <stop offset="0" stop-color="#3b2466"/><stop offset=".55" stop-color="#22143f"/><stop offset="1" stop-color="#0f0a1f"/>
+    </radialGradient>
+    <radialGradient id="orb" cx="40%" cy="35%" r="65%">
+      <stop offset="0" stop-color="#f3dcff"/><stop offset=".35" stop-color="#b47ae8"/><stop offset="1" stop-color="#3d1d70"/>
+    </radialGradient>
+    <radialGradient id="glow" r=".5"><stop offset="0" stop-color="#c79bff" stop-opacity=".55"/><stop offset="1" stop-color="#c79bff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="flame" r=".5"><stop offset="0" stop-color="#ffe9b0"/><stop offset=".6" stop-color="#f2b35a" stop-opacity=".7"/><stop offset="1" stop-color="#f2b35a" stop-opacity="0"/></radialGradient>
+    <linearGradient id="cloth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a2a78"/><stop offset="1" stop-color="#22123d"/></linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#room)"/>
+  <!-- 창문과 달 -->
+  <path d="M250 80h220v260H250z" fill="#1a1236" stroke="#8f7445" stroke-width="4"/>
+  <path d="M250 180a110 110 0 0 1 220 0" fill="#1a1236" stroke="#8f7445" stroke-width="4"/>
+  <circle cx="380" cy="170" r="42" fill="#efe3c2" opacity=".9"/>
+  <!-- 오른쪽 벽 장식 -->
+  <g fill="none" stroke="#8f7445" opacity=".55">
+    <circle cx="1180" cy="330" r="250" stroke-width="2"/><circle cx="1180" cy="330" r="215" stroke-dasharray="3 9" stroke-width="2"/>
+    <path d="M1180 80v500M930 330h500" stroke-width="1"/>
+  </g>
+  <g fill="#d8b46a" opacity=".8">
+    <circle cx="1020" cy="120" r="3"/><circle cx="1400" cy="160" r="2.5"/><circle cx="1480" cy="420" r="3"/><circle cx="900" cy="470" r="2"/><circle cx="1320" cy="560" r="2"/>
+  </g>
+  <!-- 점술가 실루엣 -->
+  <g fill="#0c0818">
+    <path d="M300 760C300 560 360 470 470 440 440 400 430 360 440 320 455 250 515 215 575 225 650 238 690 300 680 370 676 400 665 425 650 445 760 480 820 570 820 760Z"/>
+    <path d="M430 330C420 250 470 190 560 185 650 182 712 240 705 330 690 270 640 240 575 240 505 240 455 270 430 330Z" opacity=".9"/>
+  </g>
+  <path d="M470 440C430 520 420 620 440 760" stroke="#d8b46a" stroke-width="3" fill="none" opacity=".35"/>
+  <!-- 테이블 -->
+  <path d="M0 720C300 690 1300 690 1600 720V900H0Z" fill="url(#cloth)"/>
+  <path d="M0 720C300 690 1300 690 1600 720" stroke="#d8b46a" stroke-width="3" fill="none" opacity=".6"/>
+  <!-- 수정구 -->
+  <circle cx="760" cy="640" r="150" fill="url(#glow)"/>
+  <circle cx="760" cy="640" r="78" fill="url(#orb)"/>
+  <path d="M705 715h110l-15 30h-80z" fill="#a07a2c"/>
+  <!-- 촛불 -->
+  <g>
+    <rect x="160" y="620" width="34" height="100" rx="5" fill="#efe3c2"/><circle cx="177" cy="600" r="34" fill="url(#flame)"/>
+    <rect x="1430" y="600" width="30" height="120" rx="5" fill="#efe3c2"/><circle cx="1445" cy="580" r="32" fill="url(#flame)"/>
+    <rect x="1490" y="640" width="26" height="80" rx="5" fill="#efe3c2"/><circle cx="1503" cy="622" r="28" fill="url(#flame)"/>
+  </g>
+</svg>

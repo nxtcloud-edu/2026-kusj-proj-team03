@@ -1,5 +1,6 @@
 """Gemini API 호출. GEMINI_API_KEY가 없으면 비활성화되고 호출하는 쪽이 대체 문구를 쓴다."""
 import asyncio
+import logging
 import os
 from pathlib import Path
 
@@ -26,6 +27,7 @@ GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.1-flash-lite")
 ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 
 ENABLED = bool(GEMINI_API_KEY)
+log = logging.getLogger("uvicorn.error")  # uvicorn 콘솔에 함께 출력된다
 
 
 async def generate(prompt: str, max_tokens: int = 500, timeout: float = 20) -> str | None:
@@ -47,9 +49,14 @@ async def generate(prompt: str, max_tokens: int = 500, timeout: float = 20) -> s
                     continue
                 break
         if r.status_code != 200:
+            log.warning("Gemini HTTP %s (%s)", r.status_code, GEMINI_MODEL)
             return None
         parts = r.json()["candidates"][0]["content"]["parts"]
         text = "".join(p.get("text", "") for p in parts).strip()
+        if not text:
+            log.warning("Gemini 빈 응답 (%s)", GEMINI_MODEL)
         return text or None
-    except (httpx.HTTPError, KeyError, IndexError, TypeError, ValueError):
+    except (httpx.HTTPError, KeyError, IndexError, TypeError, ValueError) as e:
+        # 키가 들어갈 수 있는 요청 내용은 남기지 않고 예외 종류만 기록한다.
+        log.warning("Gemini 호출 실패: %s", type(e).__name__)
         return None

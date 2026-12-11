@@ -6,7 +6,8 @@
 ## 화면
 | 주소 | 내용 |
 |---|---|
-| `/` | TAROT.GG 소개 + 배치고사 → 티어 → 주제 → 카드 선택 → 해석 |
+| `/` | TAROT.GG 소개 페이지. 버튼으로 서비스(`/play`)로 이동 |
+| `/play` | 본 서비스: 배치고사 → 티어 → 주제 → 카드 선택 → 해석 |
 | `/r/{id}` | 결과 공유 페이지 |
 | `/classic` | 퀴즈 없이 78장에서 원카드/쓰리카드를 뽑는 화면 |
 
@@ -34,7 +35,8 @@ LLM 호출은 IP당 시간당 30회로 제한하며, 초과하면 기본 해석�
 - `app.py` API와 페이지 라우팅. 정답·채점·티어·카드 추첨은 서버가 처리합니다.
 - `quiz.py` 문제와 티어. `reading.py` 해석 생성. `llm.py` Gemini 호출.
 - `store.py` 세션(메모리, 1시간)과 공유 결과(SQLite `data/shares.db`).
-- `cards.py` 78장 데이터. `gen_cards.py` 앞면 SVG 생성(`python gen_cards.py`).
+- `cards.py` 78장 데이터와 카드 이미지 찾기. 이미지는 `static/cards/{00_Major,01_Wands,02_Cups,03_Swords,04_Pentacles}/`에 있고 `/cards/{번호}`로 제공됩니다.
+- `static/tarot-gg.css` 공통 스타일, `static/common.js` 공통 그림 함수, `static/tarot-gg.js` 소개 페이지, `static/play.js` 서비스.
 
 ## 배포(Docker)
 ```powershell

@@ -1,5 +1,4 @@
 import html
-import os
 import secrets
 import time
 from collections import defaultdict, deque
@@ -14,7 +13,7 @@ import llm
 from cards import DECK
 from cards import card_image as find_card_image
 from quiz import GRACE_MS, LIMIT_MS, QUESTIONS, TIERS, tier_index
-from reading import QUESTS, TOPICS, build_reading, master_line
+from reading import CHARACTERS, QUESTS, TOPICS, build_reading, character_public, master_line
 from store import create_session, get_session, load_share, save_share
 
 BASE = Path(__file__).parent
@@ -85,6 +84,7 @@ async def interpret(req: InterpretRequest, request: Request):
 # ---------------------------------------------------------------- 본 서비스 API
 RNG = secrets.SystemRandom()
 LLM_PER_HOUR = 30  # IP당 시간당 LLM 해석 횟수
+DRAW_COUNT = 9     # 리딩에서 펼쳐 보여 줄 카드 수(이 중 한 장을 고른다)
 _llm_hits: dict[str, deque] = defaultdict(deque)
 
 
@@ -102,7 +102,8 @@ def _llm_allowed(ip: str) -> bool:
 def _session(sid: str) -> dict:
     s = get_session(sid)
     if not s:
-        raise HTTPException(404, "세션이 만료되었습니다. 처음부터 다시 시작해 주세요.")
+        # 410: 세션이 없거나 만료됨(서버 재시작 포함). 프런트가 일반 404와 구분한다.
+        raise HTTPException(410, "세션이 만료되었습니다. 처음부터 다시 시작해 주세요.")
     return s
 
 
@@ -124,7 +125,7 @@ class DrawBody(SidBody):
 
 
 class PickBody(SidBody):
-    pick: int = Field(ge=0, le=2)
+    pick: int = Field(ge=0, le=DRAW_COUNT - 1)
 
 
 @app.post("/api/quiz/start")
@@ -180,11 +181,12 @@ def reading_draw(body: DrawBody):
         raise HTTPException(409, "배치고사를 먼저 끝내 주세요.")
     if body.topic not in TOPICS:
         raise HTTPException(400, "알 수 없는 주제입니다.")
-    picks = RNG.sample(DECK, 3)
+    picks = RNG.sample(DECK, DRAW_COUNT)
     s["topic"] = body.topic
     s["draw"] = [(c["id"], RNG.random() < 0.5) for c in picks]
     s["picked"] = False
-    return {"count": 3, "topic": body.topic, "topic_name": TOPICS[body.topic][0]}
+    return {"count": DRAW_COUNT, "topic": body.topic, "topic_name": TOPICS[body.topic][0],
+            "character": character_public(body.topic)}
 
 
 @app.post("/api/reading/pick")
@@ -240,8 +242,31 @@ small{{display:block;margin-top:28px;color:#a49bb8}}</style></head><body>
 <div class="t">{e(tier['name'])}</div><div>{e(tier['title'])} · {r['score']}/10 · {e(TOPICS[r['topic']][0])}</div><br>
 <img src="/cards/{card['id']}" alt="{e(card['name'])}"{flip}>
 <h2>{e(card['name'])} ({d})</h2><p class="r">{e(r['reading'])}</p>
-<a href="/">나도 티어 확인하기 →</a>
+<a href="/play">나도 티어 확인하기 →</a>
 <small>오락과 자기 성찰을 위한 콘텐츠입니다. 실제 미래를 예측하지 않으며 지능과 무관합니다.</small></body></html>"""
+
+def _etag_file(path: Path, request: Request) -> Response:
+    """파일을 no-cache + ETag로 보낸다. 바뀌지 않았으면 304."""
+    st = path.stat()
+    etag = f'"{st.st_mtime_ns:x}-{st.st_size:x}"'
+    headers = {"Cache-Control": "no-cache", "ETag": etag}
+    if request.headers.get("if-none-match") == etag:
+        return Response(status_code=304, headers=headers)
+    return FileResponse(path, headers=headers)
+
+
+CHAR_DIR = BASE / "static" / "characters"
+IMAGE_EXTS = (".jpg", ".jpeg", ".png", ".webp")
+
+
+@app.get("/characters/{topic}")
+def character_image(topic: str, request: Request):
+    """주제별 점술가 장면 이미지. 파일이 없으면 기본 그림을 보낸다."""
+    if topic not in CHARACTERS:
+        raise HTTPException(404, "없는 캐릭터입니다.")
+    found = [p for p in sorted(CHAR_DIR.glob(f"{topic}.*")) if p.suffix.lower() in IMAGE_EXTS]
+    return _etag_file(found[0] if found else CHAR_DIR / "placeholder.svg", request)
+
 
 @app.get("/cards/{card_id}")
 def card_image(card_id: int, request: Request):
@@ -249,19 +274,17 @@ def card_image(card_id: int, request: Request):
     if not 0 <= card_id < len(DECK):
         raise HTTPException(404, "없는 카드입니다.")
     # 요청마다 찾아서 서버 실행 중에 사진을 바꿔도 반영된다.
-    path = find_card_image(card_id) or BASE / "static" / "card-back.svg"
-    st = path.stat()
-    etag = f'"{st.st_mtime_ns:x}-{st.st_size:x}"'
-    # no-cache: 브라우저가 저장은 하되 매번 바뀌었는지 확인한다. 안 바뀌었으면 304로 본문 없이 응답.
-    headers = {"Cache-Control": "no-cache", "ETag": etag}
-    if request.headers.get("if-none-match") == etag:
-        return Response(status_code=304, headers=headers)
-    return FileResponse(path, headers=headers)
+    return _etag_file(find_card_image(card_id) or BASE / "static" / "card-back.svg", request)
 
 
 @app.get("/")
 def index():
     return FileResponse(BASE / "static" / "tarot-gg.html")
+
+
+@app.get("/play")
+def play():
+    return FileResponse(BASE / "static" / "play.html")
 
 
 @app.get("/classic")

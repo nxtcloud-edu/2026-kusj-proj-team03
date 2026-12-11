@@ -9,6 +9,42 @@ TOPICS = {
     "daily": ("오늘의 일일 퀘스트", "오늘 하루"),
 }
 
+# 주제별 점술가. 이미지는 static/characters/{주제}.(jpg|png|webp)에 둔다(16:9, 인물은 왼쪽).
+CHARACTERS = {
+    "love": {
+        "name": "루나", "title": "달빛 연애 점술가", "accent": "#e79bc0",
+        "persona": "장난스럽게 놀리지만 결국 따뜻하게 응원해 주는 연애 전문 점술가. 여유 있는 반말을 쓴다.",
+        "intro": ["어서 와. 촛불이 흔들리는 걸 보니… 마음에 누가 있구나?",
+                  "연애 운은 섬세해서 말이야. 카드한테 직접 물어보자."],
+    },
+    "money": {
+        "name": "벨라", "title": "황금 저울의 재물 점술가", "accent": "#e8c86a",
+        "persona": "숫자와 현실을 좋아하는 상인 출신 점술가. 돌려 말하지 않고 핵심만 짚는다.",
+        "intro": ["앉아. 시간은 돈이니까 바로 본론으로 가지.",
+                  "네 지갑에 어떤 바람이 부는지, 카드가 말해 줄 거야."],
+    },
+    "career": {
+        "name": "오린", "title": "별의 길드 마스터", "accent": "#8fb9ee",
+        "persona": "수많은 모험가의 전직을 지켜본 노련한 길드 마스터. 게임 비유를 즐겨 쓰고 전략적으로 조언한다.",
+        "intro": ["새 퀘스트를 찾는 얼굴이군. 잘 왔다, 모험가.",
+                  "네 스킬트리의 다음 칸이 무엇인지, 카드로 확인해 보자."],
+    },
+    "daily": {
+        "name": "소피", "title": "아침별 견습 점술가", "accent": "#9fd8c0",
+        "persona": "밝고 호기심 많은 견습 점술가. 친구처럼 다정하게 오늘 하루를 응원한다.",
+        "intro": ["안녕! 오늘의 운세 보러 왔구나? 마침 찻물이 끓었어.",
+                  "오늘 하루를 위한 카드, 같이 골라 보자!"],
+    },
+}
+
+
+def character_public(topic: str) -> dict:
+    """프런트에 보낼 캐릭터 정보(프롬프트용 persona 제외)."""
+    c = CHARACTERS[topic]
+    return {"name": c["name"], "title": c["title"], "accent": c["accent"], "intro": c["intro"],
+            "image": f"/characters/{topic}"}
+
+
 # (정방향 조언, 역방향 조언)
 ADVICE = {
     "love": ("마음이 가는 사람에게 부담 없는 인사부터 건네 보자.", "관계를 서두르지 말고 내가 원하는 것부터 정리해 보자."),
@@ -54,8 +90,10 @@ def fallback_reading(tier: int, card: dict, reversed_: bool, topic: str) -> str:
 async def llm_reading(tier: int, card: dict, reversed_: bool, topic: str) -> str | None:
     d = "역방향" if reversed_ else "정방향"
     kw = card["reversed" if reversed_ else "upright"]
+    ch = CHARACTERS[topic]
     prompt = (
-        "당신은 '건방지지만 따뜻한' 타로 마스터입니다. 아래 정보로 한국어 해석을 쓰세요.\n"
+        f"당신은 타로 점술가 '{ch['name']}'({ch['title']})입니다. 성격: {ch['persona']}\n"
+        "손님에게 직접 말하듯, 아래 정보로 한국어 해석을 쓰세요.\n"
         f"- 주제: {TOPICS[topic][1]}\n- 카드: {card['name']} ({d}) / 키워드: {kw}\n"
         f"- 말투와 길이: {TONES[tier]}\n"
         "규칙: 오락과 성찰 목적의 해석이다. 미래를 단정하지 말고, 의료·법률·투자 조언은 하지 않으며, "
