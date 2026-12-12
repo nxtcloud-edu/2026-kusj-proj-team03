@@ -1,111 +1,141 @@
-:root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+@import "tailwindcss";
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+@theme {
+  --color-deep-navy: #0B1026;
+  --color-dark-purple: #2A1B4D;
+  --color-gold: #D4AF37;
+  --color-ivory: #F5EFE0;
+  --color-ivory-muted: #C9C2D9;
+  /* 본문: 읽기 쉬운 산세리프 (시스템 글꼴만 사용, 외부 웹폰트 없음) */
+  --font-sans: 'Pretendard Variable', 'Pretendard', 'Noto Sans KR', 'Noto Sans CJK KR', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Nanum Gothic', system-ui, sans-serif;
+  /* 한글 제목: 명조 계열. 라틴 글자는 앞쪽의 가라몽·팔라티노 계열을, 한글은 뒤쪽의 명조를 쓴다 */
+  --font-display: 'Cormorant Garamond', 'Palatino Linotype', 'Book Antiqua', 'Palatino', 'Noto Serif KR', 'Noto Serif CJK KR', 'Source Han Serif K', 'Nanum Myeongjo', 'AppleMyungjo', 'Apple Myungjo', 'Batang', serif;
+  /* ARCANA 로고: 넓은 자간에 어울리는 우아한 올드스타일 세리프 */
+  --font-logo: 'Cormorant Garamond', 'Cormorant', 'Garamond', 'EB Garamond', 'Palatino Linotype', 'Book Antiqua', 'Palatino', 'Didot', 'Georgia', serif;
+}
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    max-width: 100%;
+  }
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-deep-navy text-ivory font-sans;
+    margin: 0;
+    min-height: 100vh;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    font-feature-settings: 'kern', 'liga';
+  }
+
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-deep-navy);
+  }
+
+  :where(a, button, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+@layer components {
+  /* 주요 행동 버튼: Gold 면 + Deep Navy 글자. 캡슐이 아니라 살짝만 둥근 사각형 */
+  .btn-gold {
+    display: inline-flex;
+    min-height: 3rem;
+    min-width: 3rem;
+    align-items: center;
+    gap: 0.75rem;
+    border-radius: 0.375rem;
+    background-color: var(--color-gold);
+    padding: 0 1.25rem;
+    font-weight: 700;
+    color: var(--color-deep-navy);
+    transition: filter 0.2s;
+  }
+  .btn-gold:hover {
+    filter: brightness(1.1);
   }
 
-  #social .button-icon {
-    filter: invert(1) brightness(2);
+  /* 카드 표면: 토큰과 투명도만으로 여러 겹의 깊이를 쌓는다. 카드마다 빛의 방향이 다르다. */
+  .surface-archetype {
+    border: 1px solid color-mix(in srgb, var(--color-gold) 34%, transparent);
+    background:
+      radial-gradient(
+        70% 55% at 78% 34%,
+        color-mix(in srgb, var(--color-ivory) 9%, transparent),
+        transparent 70%
+      ),
+      radial-gradient(
+        90% 70% at 0% 100%,
+        color-mix(in srgb, var(--color-deep-navy) 75%, transparent),
+        transparent 70%
+      ),
+      linear-gradient(
+        160deg,
+        var(--color-dark-purple),
+        color-mix(in srgb, var(--color-dark-purple) 72%, var(--color-deep-navy))
+      );
+  }
+  .surface-mission {
+    border: 1px solid color-mix(in srgb, var(--color-ivory) 20%, transparent);
+    background:
+      radial-gradient(
+        60% 50% at 100% 100%,
+        color-mix(in srgb, var(--color-gold) 9%, transparent),
+        transparent 70%
+      ),
+      linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--color-dark-purple) 85%, transparent),
+        var(--color-deep-navy)
+      );
+  }
+  .surface-report {
+    background: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--color-dark-purple) 38%, transparent),
+      transparent 75%
+    );
+  }
+  .surface-fortune {
+    border: 1px solid color-mix(in srgb, var(--color-ivory) 18%, transparent);
+    background:
+      radial-gradient(
+        70% 50% at 100% 0%,
+        color-mix(in srgb, var(--color-dark-purple) 75%, transparent),
+        transparent 75%
+      ),
+      color-mix(in srgb, var(--color-deep-navy) 80%, transparent);
   }
 }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-}
-
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
-
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
+/* 히어로 문양은 아주 느리게만 회전한다 (reduced motion에서는 정지) */
+@keyframes arcana-turn {
+  to {
+    transform: rotate(360deg);
   }
 }
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
+
+@media (prefers-reduced-motion: no-preference) {
+  .turn-slow {
+    animation: arcana-turn 240s linear infinite;
   }
 }
-p {
-  margin: 0;
-}
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
-
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
