@@ -1,0 +1,29 @@
+{
+  "name": "arcana-backend",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest --run",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "deploy": "esbuild scripts/deploy.ts --bundle --platform=node --format=esm --packages=external --outfile=build/deploy.mjs --log-level=warning && node build/deploy.mjs",
+    "verify-model": "esbuild scripts/verifyModel.ts --bundle --platform=node --format=esm --packages=external --outfile=build/verifyModel.mjs --log-level=warning && node build/verifyModel.mjs",
+    "verify-build": "esbuild scripts/verifyBuild.ts --bundle --platform=node --format=esm --packages=external --outfile=build/verifyBuild.mjs --log-level=warning && node build/verifyBuild.mjs",
+    "lint": "echo \"lint: not configured yet\""
+  },
+  "dependencies": {
+    "@aws-sdk/client-bedrock": "^3.0.0",
+    "@aws-sdk/client-bedrock-runtime": "^3.0.0",
+    "@aws-sdk/client-cognito-identity-provider": "^3.0.0",
+    "@aws-sdk/client-dynamodb": "^3.0.0",
+    "@aws-sdk/lib-dynamodb": "^3.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.25.0",
+    "fast-check": "^4.0.0",
+    "typescript": "^5.8.0",
+    "vitest": "^3.0.0",
+    "yaml": "^2.7.0"
+  }
+}

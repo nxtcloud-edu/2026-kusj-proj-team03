@@ -1,0 +1,15 @@
+version = 0.1
+
+# 이메일과 허용 출처는 이 파일에 쓰지 않는다.
+# deploy.ts가 환경 변수(ARCANA_ALERT_EMAIL, ARCANA_ALLOWED_ORIGINS)에서 읽어 --parameter-overrides로 넘긴다.
+
+[default.global.parameters]
+stack_name = "arcana-dev-backend"
+region = "us-east-1"
+
+[default.deploy.parameters]
+region = "us-east-1"
+resolve_s3 = true
+capabilities = "CAPABILITY_IAM"
+fail_on_empty_changeset = false
+tags = "Branch=feature/taro"

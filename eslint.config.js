@@ -6,7 +6,12 @@ import tseslint from 'typescript-eslint'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  globalIgnores(['dist']),
+  globalIgnores([
+    'dist',
+    'backend/.aws-sam',
+    'backend/node_modules',
+    'backend/build',
+  ]),
   {
     files: ['**/*.{ts,tsx}'],
     extends: [
@@ -17,6 +22,20 @@ export default defineConfig([
     ],
     languageOptions: {
       globals: globals.browser,
+    },
+  },
+  {
+    files: ['backend/**/*.{ts,tsx}'],
+    ignores: ['backend/shared/**'],
+    languageOptions: {
+      globals: globals.node,
+    },
+  },
+  {
+    files: ['backend/**/*.{ts,tsx}'],
+    ignores: ['backend/src/log/logger.ts'],
+    rules: {
+      'no-console': 'error',
     },
   },
 ])

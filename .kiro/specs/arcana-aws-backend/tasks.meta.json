@@ -1,0 +1,319 @@
+{
+  "pbtResults": {
+    "5.10 Write property test for Property 2: 위반 입력은 Bedrock을 호출하지 않는다": {
+      "status": "passed",
+      "lastRunTimestamp": 1797129054650
+    }
+  },
+  "executionHistory": {
+    "1.1 브랜치 확인과 backend 패키지 골격 만들기": [
+      {
+        "executionId": "98dbccb9-05aa-4072-835e-488b156ad810",
+        "chatSessionId": "sess_59cde884-15d6-4c62-bf0c-6f12133cf279",
+        "timestamp": 1797111481321
+      },
+      {
+        "executionId": "98dbccb9-05aa-4072-835e-488b156ad810",
+        "chatSessionId": "sess_59cde884-15d6-4c62-bf0c-6f12133cf279",
+        "timestamp": 1797111532032
+      }
+    ],
+    "1.2 루트 설정 변경과 기존 테스트 유지 확인": [
+      {
+        "executionId": "ca09e33f-8661-4144-bb9d-7cded5a8b8c3",
+        "chatSessionId": "sess_36ef3320-2a91-4007-a6cc-c3322ef634e6",
+        "timestamp": 1797111644195
+      },
+      {
+        "executionId": "ca09e33f-8661-4144-bb9d-7cded5a8b8c3",
+        "chatSessionId": "sess_36ef3320-2a91-4007-a6cc-c3322ef634e6",
+        "timestamp": 1797111773991
+      }
+    ],
+    "1. 작업 환경 준비": [
+      {
+        "executionId": "ca09e33f-8661-4144-bb9d-7cded5a8b8c3",
+        "chatSessionId": "sess_36ef3320-2a91-4007-a6cc-c3322ef634e6",
+        "timestamp": 1797111774094
+      }
+    ],
+    "2.1 한도 상수와 요청 검증 함수 구현": [
+      {
+        "executionId": "467618f3-1319-49ac-b2de-2fac35556bcd",
+        "chatSessionId": "sess_d62c82b7-0604-4bca-9f30-0b1c9739ddeb",
+        "timestamp": 1797117265420
+      },
+      {
+        "executionId": "467618f3-1319-49ac-b2de-2fac35556bcd",
+        "chatSessionId": "sess_d62c82b7-0604-4bca-9f30-0b1c9739ddeb",
+        "timestamp": 1797117313493
+      }
+    ],
+    "2.3 API 규약과 Retry-After 해석 구현": [
+      {
+        "executionId": "767028cc-02f4-4212-bf2e-029a97318ddc",
+        "chatSessionId": "sess_1bca9995-ef2d-4010-b696-34a25fdbc1c5",
+        "timestamp": 1797117849086
+      },
+      {
+        "executionId": "767028cc-02f4-4212-bf2e-029a97318ddc",
+        "chatSessionId": "sess_1bca9995-ef2d-4010-b696-34a25fdbc1c5",
+        "timestamp": 1797117881797
+      }
+    ],
+    "2.5 모델 ID 검증과 ARN 생성 구현": [
+      {
+        "executionId": "8769b942-96d2-472e-9ccb-736fee396e75",
+        "chatSessionId": "sess_f89957d6-5d67-4c58-b462-cfc99027eeff",
+        "timestamp": 1797118032951
+      },
+      {
+        "executionId": "8769b942-96d2-472e-9ccb-736fee396e75",
+        "chatSessionId": "sess_f89957d6-5d67-4c58-b462-cfc99027eeff",
+        "timestamp": 1797118068094
+      }
+    ],
+    "2.7 Model_Verification 판정 함수 구현과 전수 테스트": [
+      {
+        "executionId": "050eb48b-adba-43d8-be7a-a17f7b007303",
+        "chatSessionId": "sess_9600af63-8186-4e2b-bb77-5e52f727ff33",
+        "timestamp": 1797118305674
+      },
+      {
+        "executionId": "050eb48b-adba-43d8-be7a-a17f7b007303",
+        "chatSessionId": "sess_9600af63-8186-4e2b-bb77-5e52f727ff33",
+        "timestamp": 1797118347192
+      }
+    ],
+    "2.2 Write property test for Property 1: 요청 검증은 기준 모델과 일치한다": [
+      {
+        "executionId": "e3b5ef18-8d93-4dbc-8cd9-108e65e6dd88",
+        "chatSessionId": "sess_7160d8ec-521e-41ed-97d0-7c9223c9aea2",
+        "timestamp": 1797118522698
+      },
+      {
+        "executionId": "e3b5ef18-8d93-4dbc-8cd9-108e65e6dd88",
+        "chatSessionId": "sess_7160d8ec-521e-41ed-97d0-7c9223c9aea2",
+        "timestamp": 1797118561138
+      }
+    ],
+    "2.4 Write property test for Property 10: Retry-After 해석": [
+      {
+        "executionId": "c2ce7cd0-d36b-449e-a515-6184df9d2f10",
+        "chatSessionId": "sess_510d7822-eaff-4e5b-8e26-ffcdd9e91b27",
+        "timestamp": 1797118914029
+      },
+      {
+        "executionId": "c2ce7cd0-d36b-449e-a515-6184df9d2f10",
+        "chatSessionId": "sess_510d7822-eaff-4e5b-8e26-ffcdd9e91b27",
+        "timestamp": 1797118940150
+      }
+    ],
+    "2.6 Write property test for Property 4: 모델 ID 판정과 ARN": [
+      {
+        "executionId": "2b068968-cd80-4a65-b25d-712532e9fe5f",
+        "chatSessionId": "sess_90d29b39-489d-4742-9343-1043d63330cd",
+        "timestamp": 1797119237407
+      },
+      {
+        "executionId": "2b068968-cd80-4a65-b25d-712532e9fe5f",
+        "chatSessionId": "sess_90d29b39-489d-4742-9343-1043d63330cd",
+        "timestamp": 1797119270560
+      }
+    ],
+    "2.8 공유 모듈 순수성 테스트": [
+      {
+        "executionId": "1c41100d-9ef1-40dd-a939-4e5110a4beba",
+        "chatSessionId": "sess_fcbd12be-4835-4cd3-89b2-d5513247f8dd",
+        "timestamp": 1797119749625
+      },
+      {
+        "executionId": "1c41100d-9ef1-40dd-a939-4e5110a4beba",
+        "chatSessionId": "sess_fcbd12be-4835-4cd3-89b2-d5513247f8dd",
+        "timestamp": 1797119798609
+      }
+    ],
+    "2. 공유 모듈 만들기 (`backend/shared/`)": [
+      {
+        "executionId": "1c41100d-9ef1-40dd-a939-4e5110a4beba",
+        "chatSessionId": "sess_fcbd12be-4835-4cd3-89b2-d5513247f8dd",
+        "timestamp": 1797119798675
+      }
+    ],
+    "3. 체크포인트: 공유 모듈 검증": [
+      {
+        "executionId": "a89b1b56-0ea9-4499-9a6a-ec201bd88045",
+        "chatSessionId": "sess_1991defa-18d3-4186-833a-8d2eb63b3327",
+        "timestamp": 1797120797111
+      },
+      {
+        "executionId": "a89b1b56-0ea9-4499-9a6a-ec201bd88045",
+        "chatSessionId": "sess_1991defa-18d3-4186-833a-8d2eb63b3327",
+        "timestamp": 1797120829080
+      }
+    ],
+    "4.1 API 설정과 클라이언트 구현": [
+      {
+        "executionId": "daa26bf1-8428-43a3-a3ce-59d1a3abfa8f",
+        "chatSessionId": "sess_2ab7db60-4dfd-437e-a4f5-ccc97eff8dd5",
+        "timestamp": 1797120979995
+      },
+      {
+        "executionId": "daa26bf1-8428-43a3-a3ce-59d1a3abfa8f",
+        "chatSessionId": "sess_2ab7db60-4dfd-437e-a4f5-ccc97eff8dd5",
+        "timestamp": 1797121033930
+      }
+    ],
+    "5.1 Model_Config 로더 구현": [
+      {
+        "executionId": "688ab8d1-a077-4c96-b0c6-9bea209f642e",
+        "chatSessionId": "sess_dbb6e2f1-de27-4713-972e-fc7f5e1f77e2",
+        "timestamp": 1797121531011
+      },
+      {
+        "executionId": "688ab8d1-a077-4c96-b0c6-9bea209f642e",
+        "chatSessionId": "sess_dbb6e2f1-de27-4713-972e-fc7f5e1f77e2",
+        "timestamp": 1797121567269
+      }
+    ],
+    "5.3 허용 목록 로거와 EMF 지표 구현": [
+      {
+        "executionId": "2fd51bdd-1723-4513-9055-a7f366ce35c2",
+        "chatSessionId": "sess_38639dbd-0008-4dee-bad7-f854b1d13932",
+        "timestamp": 1797122140226
+      },
+      {
+        "executionId": "2fd51bdd-1723-4513-9055-a7f366ce35c2",
+        "chatSessionId": "sess_38639dbd-0008-4dee-bad7-f854b1d13932",
+        "timestamp": 1797122213336
+      }
+    ],
+    "5.4 프롬프트 빌더 구현": [
+      {
+        "executionId": "290cb2bc-de62-4406-b2a9-d32536dd9cf4",
+        "chatSessionId": "sess_691fe425-b507-4a9f-81f8-9640b9e6f3c8",
+        "timestamp": 1797123084109
+      },
+      {
+        "executionId": "290cb2bc-de62-4406-b2a9-d32536dd9cf4",
+        "chatSessionId": "sess_691fe425-b507-4a9f-81f8-9640b9e6f3c8",
+        "timestamp": 1797123116147
+      }
+    ],
+    "5.6 결과 파서와 직렬화 구현": [
+      {
+        "executionId": "51852791-8a74-4760-a2a9-bbe0a86e99c7",
+        "chatSessionId": "sess_69131d03-c44d-4d85-83f0-3407d64c454b",
+        "timestamp": 1797123947856
+      },
+      {
+        "executionId": "51852791-8a74-4760-a2a9-bbe0a86e99c7",
+        "chatSessionId": "sess_69131d03-c44d-4d85-83f0-3407d64c454b",
+        "timestamp": 1797123979973
+      }
+    ],
+    "5.7 Bedrock 오류 매핑 구현": [
+      {
+        "executionId": "89b2f5d3-5c06-43ce-b2bf-33c95b191847",
+        "chatSessionId": "sess_4cccedfc-e5d4-4647-a96c-99cb571b8168",
+        "timestamp": 1797124762782
+      },
+      {
+        "executionId": "89b2f5d3-5c06-43ce-b2bf-33c95b191847",
+        "chatSessionId": "sess_4cccedfc-e5d4-4647-a96c-99cb571b8168",
+        "timestamp": 1797124800017
+      }
+    ],
+    "4.2 API 클라이언트 단위 테스트": [
+      {
+        "executionId": "fa2f8d9f-f051-4185-bcde-08563ee0ec52",
+        "chatSessionId": "sess_ba8abd6c-dde2-4bf8-bc47-adab2ee72cc8",
+        "timestamp": 1797126498365
+      },
+      {
+        "executionId": "fa2f8d9f-f051-4185-bcde-08563ee0ec52",
+        "chatSessionId": "sess_ba8abd6c-dde2-4bf8-bc47-adab2ee72cc8",
+        "timestamp": 1797126542027
+      }
+    ],
+    "4.4 프론트엔드 환경의 공통 검증 동작 테스트": [
+      {
+        "executionId": "0a5d4e0a-0609-48f8-a155-8be3395e0540",
+        "chatSessionId": "sess_6e871eb9-0e1e-43cd-b548-0ac3523d754e",
+        "timestamp": 1797127664332
+      },
+      {
+        "executionId": "0a5d4e0a-0609-48f8-a155-8be3395e0540",
+        "chatSessionId": "sess_6e871eb9-0e1e-43cd-b548-0ac3523d754e",
+        "timestamp": 1797127697517
+      }
+    ],
+    "4. 프론트엔드 API 클라이언트 (`src/api/`)": [
+      {
+        "executionId": "0a5d4e0a-0609-48f8-a155-8be3395e0540",
+        "chatSessionId": "sess_6e871eb9-0e1e-43cd-b548-0ac3523d754e",
+        "timestamp": 1797127697603
+      }
+    ],
+    "5.2 Write property test for Property 6: Model_Config 범위 검증": [
+      {
+        "executionId": "7e309978-db1c-4506-8887-770771f83018",
+        "chatSessionId": "sess_3826adc2-955b-4c20-bf77-4c2fed929e17",
+        "timestamp": 1797127774175
+      },
+      {
+        "executionId": "7e309978-db1c-4506-8887-770771f83018",
+        "chatSessionId": "sess_3826adc2-955b-4c20-bf77-4c2fed929e17",
+        "timestamp": 1797127813370
+      }
+    ],
+    "5.5 Write property test for Property 9: 프롬프트 데이터 영역 격리": [
+      {
+        "executionId": "d9251d73-1539-4cce-abae-87837b31df93",
+        "chatSessionId": "sess_e72eba65-5e38-47a2-8ab8-996f8c1f5460",
+        "timestamp": 1797128087919
+      },
+      {
+        "executionId": "d9251d73-1539-4cce-abae-87837b31df93",
+        "chatSessionId": "sess_e72eba65-5e38-47a2-8ab8-996f8c1f5460",
+        "timestamp": 1797128118115
+      }
+    ],
+    "5.8 핸들러 팩토리 구현": [
+      {
+        "executionId": "164272b9-413b-47e1-8398-40f170ce3f6c",
+        "chatSessionId": "sess_f0ea6c50-b964-415e-9596-ca7252b349f8",
+        "timestamp": 1797128304256
+      },
+      {
+        "executionId": "164272b9-413b-47e1-8398-40f170ce3f6c",
+        "chatSessionId": "sess_f0ea6c50-b964-415e-9596-ca7252b349f8",
+        "timestamp": 1797128350770
+      }
+    ],
+    "5.9 핸들러 단위 테스트(예시와 경계)": [
+      {
+        "executionId": "42950773-5cbf-4117-9a12-0b8704d3a956",
+        "chatSessionId": "sess_c51fa457-f1f6-48a4-a141-d989455dc236",
+        "timestamp": 1797128642304
+      },
+      {
+        "executionId": "42950773-5cbf-4117-9a12-0b8704d3a956",
+        "chatSessionId": "sess_c51fa457-f1f6-48a4-a141-d989455dc236",
+        "timestamp": 1797128701289
+      }
+    ],
+    "5.10 Write property test for Property 2: 위반 입력은 Bedrock을 호출하지 않는다": [
+      {
+        "executionId": "91c51496-9401-4867-aba9-efdd2c7f8508",
+        "chatSessionId": "sess_06076300-0a1e-4b70-aa0a-1f15f2158b93",
+        "timestamp": 1797129010772
+      },
+      {
+        "executionId": "91c51496-9401-4867-aba9-efdd2c7f8508",
+        "chatSessionId": "sess_06076300-0a1e-4b70-aa0a-1f15f2158b93",
+        "timestamp": 1797129063807
+      }
+    ]
+  }
+}
