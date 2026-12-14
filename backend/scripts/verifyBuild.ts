@@ -23,10 +23,8 @@ import { validateReportRequest } from '../shared/reportRequest'
 
 export type SdkMarker = 'bedrock' | 'dynamodb' | 'cognito'
 
-/** 런타임 동작 비교 입력. `report-validation`은 기존 검증 실패 입력, `unauthenticated`는 인증 정보 없는 요청(AWS 호출 없음)이다. */
-export type RuntimeBehaviorInput =
-  | { kind: 'report-validation' }
-  | { kind: 'unauthenticated'; event: Record<string, unknown>; expectedStatus: number; expectedCode: string }
+/** 런타임 동작 비교 입력. `report-validation`은 기존 검증 실패 입력이다(Bedrock을 호출하지 않는다). */
+export type RuntimeBehaviorInput = { kind: 'report-validation' }
 
 /** 함수별 빌드 명세 */
 export type BuildSpec = {
@@ -36,20 +34,6 @@ export type BuildSpec = {
   runtimeBehaviorInput: RuntimeBehaviorInput
 }
 
-const UNAUTHENTICATED_BEHAVIOR: RuntimeBehaviorInput = {
-  kind: 'unauthenticated',
-  event: {
-    httpMethod: 'GET',
-    path: '/me',
-    headers: {},
-    body: null,
-    isBase64Encoded: false,
-    requestContext: { requestId: 'verify-build' },
-  },
-  expectedStatus: 401,
-  expectedCode: 'UNAUTHORIZED',
-}
-
 /** `ReportFunction` 명세는 기존 값 그대로다. */
 export const REPORT_BUILD_SPEC: BuildSpec = {
   logicalId: 'ReportFunction',
@@ -57,31 +41,7 @@ export const REPORT_BUILD_SPEC: BuildSpec = {
   requiredSdkMarkers: ['bedrock'],
   runtimeBehaviorInput: { kind: 'report-validation' },
 }
-export const ME_BUILD_SPEC: BuildSpec = {
-  logicalId: 'MeFunction',
-  bundleFile: 'me.mjs',
-  requiredSdkMarkers: ['dynamodb'],
-  runtimeBehaviorInput: UNAUTHENTICATED_BEHAVIOR,
-}
-export const ACCOUNT_DELETION_BUILD_SPEC: BuildSpec = {
-  logicalId: 'AccountDeletionFunction',
-  bundleFile: 'accountDeletion.mjs',
-  requiredSdkMarkers: ['dynamodb', 'cognito'],
-  runtimeBehaviorInput: UNAUTHENTICATED_BEHAVIOR,
-}
-/** 3단계에서 쓴다. */
-export const MEMBER_REPORT_BUILD_SPEC: BuildSpec = {
-  logicalId: 'MemberReportFunction',
-  bundleFile: 'memberReport.mjs',
-  requiredSdkMarkers: ['bedrock', 'dynamodb'],
-  runtimeBehaviorInput: UNAUTHENTICATED_BEHAVIOR,
-}
-export const BUILD_SPECS: readonly BuildSpec[] = [
-  REPORT_BUILD_SPEC,
-  ME_BUILD_SPEC,
-  ACCOUNT_DELETION_BUILD_SPEC,
-  MEMBER_REPORT_BUILD_SPEC,
-]
+export const BUILD_SPECS: readonly BuildSpec[] = [REPORT_BUILD_SPEC]
 
 export const buildDirRelative = (logicalId: string) => `.aws-sam/build/${logicalId}`
 export const BUILD_DIR_RELATIVE = buildDirRelative(REPORT_BUILD_SPEC.logicalId)
@@ -379,10 +339,7 @@ export function evaluateBundleAnalysis(
 export type RuntimeCase = { label: string; input: unknown }
 
 /** 검증 단계에서 끝나는 고정 입력. Bedrock을 호출하지 않는다. */
-export function buildRuntimeCases(
-  behavior: RuntimeBehaviorInput = REPORT_BUILD_SPEC.runtimeBehaviorInput,
-): RuntimeCase[] {
-  if (behavior.kind === 'unauthenticated') return [{ label: 'request without credentials', input: behavior.event }]
+export function buildRuntimeCases(): RuntimeCase[] {
   const fill = (n: number) => '가'.repeat(n)
   const base = { achievements: 'a', regrets: 'b', goals: 'c' }
   return [
@@ -534,7 +491,6 @@ export function evaluateRuntime(
   report: RuntimeReport | null,
   timedOut: boolean,
   cases: RuntimeCase[],
-  behavior: RuntimeBehaviorInput = REPORT_BUILD_SPEC.runtimeBehaviorInput,
 ): Finding[] {
   if (timedOut) return [error('IMPORT_TIMEOUT', `번들 import와 핸들러 호출이 ${RUNTIME_TIMEOUT_MS / 1000}초 안에 끝나지 않았습니다.`)]
   if (report === null) return [error('RUNTIME_OUTPUT_INVALID', '번들을 실행한 프로세스의 결과를 해석하지 못했습니다.')]
@@ -551,14 +507,6 @@ export function evaluateRuntime(
   }
   cases.forEach((testCase, index) => {
     const actual = report.results[index]
-    if (behavior.kind === 'unauthenticated') {
-      if ('threw' in actual) {
-        findings.push(error('BEHAVIOR_MISMATCH', `"${testCase.label}" 호출에서 핸들러가 예외를 던졌습니다.`))
-      } else if (actual.status !== behavior.expectedStatus || actual.code !== behavior.expectedCode) {
-        findings.push(error('BEHAVIOR_MISMATCH', `"${testCase.label}"의 응답이 기대한 ${behavior.expectedStatus} 거부와 다릅니다.`))
-      }
-      return
-    }
     const expected = expectedOutcome(testCase.input)
     if (expected === null) {
       findings.push(error('BEHAVIOR_MISMATCH', `검증 입력 "${testCase.label}"이(가) 소스 검증을 통과해 비교할 수 없습니다.`))
@@ -653,15 +601,13 @@ export async function verifyBuild(options: VerifyBuildOptions, deps: VerifyBuild
     failures.push(error('TEMPLATE_CONFIG_UNREADABLE', '템플릿 파라미터 기본값에서 Model_Config를 만들지 못했습니다.'))
     checks.push({ name: 'runtime-import', status: 'failed' }, { name: 'runtime-behavior', status: 'skipped' })
   } else {
-    const behavior = spec.runtimeBehaviorInput
-    const cases = buildRuntimeCases(behavior)
+    const cases = buildRuntimeCases()
     const run = await deps.runNode(
       [
         '--input-type=module',
         '-e',
         CHILD_SCRIPT,
         pathToFileURL(bundlePath).href,
-        ...(behavior.kind === 'unauthenticated' ? ['event'] : []),
       ],
       {
         env: buildChildEnv(modelConfig, deps.env),
@@ -678,7 +624,7 @@ export async function verifyBuild(options: VerifyBuildOptions, deps: VerifyBuild
       skip('runtime-behavior')
     } else {
       record('runtime-import', [])
-      record('runtime-behavior', evaluateRuntime(report, run.timedOut, cases, behavior))
+      record('runtime-behavior', evaluateRuntime(report, run.timedOut, cases))
     }
   }
 

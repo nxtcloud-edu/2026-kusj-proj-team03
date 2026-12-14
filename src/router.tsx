@@ -1,11 +1,14 @@
 import { createBrowserRouter } from 'react-router-dom'
 import type { RouteObject } from 'react-router-dom'
-import { FEATURE_ORDER, FEATURES } from './data/features'
 import RootLayout from './layouts/RootLayout'
+import ArchetypePage from './pages/ArchetypePage'
+import FortunePage from './pages/FortunePage'
 import MainPage from './pages/MainPage'
+import MissionPage from './pages/MissionPage'
 import NotFoundPage from './pages/NotFoundPage'
-import PlaceholderPage from './pages/PlaceholderPage'
+import ReportPage from './pages/ReportPage'
 import RouteErrorPage from './pages/RouteErrorPage'
+import { FEATURES } from './data/features'
 import { MAIN_ROUTE, NOT_FOUND_TITLE } from './routes'
 
 export function createAppRoutes(): RouteObject[] {
@@ -20,10 +23,17 @@ export function createAppRoutes(): RouteObject[] {
           element: <MainPage />,
           handle: { title: MAIN_ROUTE.title },
         },
-        ...FEATURE_ORDER.map((key) => ({
+        ...(
+          [
+            ['archetype', <ArchetypePage />],
+            ['mission', <MissionPage />],
+            ['report', <ReportPage />],
+            ['fortune', <FortunePage />],
+          ] as const
+        ).map(([key, element]) => ({
           path: FEATURES[key].path,
           caseSensitive: true,
-          element: <PlaceholderPage featureKey={key} />,
+          element,
           handle: { title: FEATURES[key].pageTitle },
         })),
         {

@@ -245,7 +245,6 @@ const FULL_SEQUENCE = [
   'sam:validate', // 2
   'sam:build', // 3
   'verifyBuild', // 4 ReportFunction
-  'verifyBuild', // 4 MeFunction (템플릿에 있는 회원 함수도 검증한다)
   'aws:bedrock', // 5 account-checks
   'aws:cloudformation', // 5 stack-lookup
   'evidence:remove', // 6 Model_Verification 시작
@@ -419,7 +418,7 @@ describe('deploy: 빌드 검증 실패는 AWS 호출과 배포를 막는다', ()
     expect(result.failedStep).toBe('verify-build')
     expect(awsCalls(h.calls)).toEqual([])
     noDeploy(h.calls)
-    expect(h.calls).toEqual(['evidence:remove', 'getBranch', 'sam:validate', 'sam:build', 'verifyBuild', 'verifyBuild', 'evidence:remove'])
+    expect(h.calls).toEqual(['evidence:remove', 'getBranch', 'sam:validate', 'sam:build', 'verifyBuild', 'evidence:remove'])
   })
 })
 

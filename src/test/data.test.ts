@@ -38,7 +38,6 @@ describe('feature text limits', () => {
     }
     within(f.entryTitle, 20)
     within(f.entryDescription, 120)
-    within(f.placeholderDescription, 200)
     within(f.navLabel, 30)
     within(f.pageTitle, 30)
   })

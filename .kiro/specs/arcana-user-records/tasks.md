@@ -1,5 +1,7 @@
 # Implementation Plan: ARCANA User Records
 
+> **중단됨: 로그인과 회원 기능은 서비스 범위에서 제거되었다.** 이 계획으로 만든 코드는 저장소에서 삭제했고(백업: `arcana-before-login-removal.tar.gz`), 아래 체크 상태는 삭제 시점의 기록이다. 다시 도입하려면 이 문서를 처음부터 재검토한다.
+
 ## 이 문서의 위치
 
 - 이 문서는 `design.md`(3.7, 4.3, 5.3, 6.2~6.4, 9.6, 12~15절)와 `requirements.md`를 구현 순서로 옮긴 **작업 목록**이다. 설계 내용을 다시 설명하지 않는다. 세부 계약은 각 작업이 가리키는 절을 따른다.
@@ -425,7 +427,7 @@
   - 검증: `SAMV`, `BT test/memberTemplate.test.ts` (Authorizer가 `MemberApi`에만 있고 `ReportApi`에는 없음, `Resource: "*"` 없음, `dynamodb:Scan` 없음, 인덱스 ARN 없음, `bedrock:` 없음), `BT test/guestPolicy.test.ts`
   - 게이트: V-M1, V-M2는 배포 후
 
-- [ ] 1.29 `AccountDeletionFunction`, 역할, EventBridge 1시간 규칙, 경보
+- [x] 1.29 `AccountDeletionFunction`, 역할, EventBridge 1시간 규칙, 경보
   - 파일: `backend/template.yaml`, `backend/test/memberTemplate.test.ts`
   - 변경: `AccountDeletionFunctionRole`(5.2: DynamoDB 7개 작업 + `cognito-idp:AdminDeleteUser` 사용자 풀 하나 + 로그), EventBridge 1시간 주기, 반복 실패 경보, 회원 API 5xx 경보, 회원 Lambda 오류 경보. `cognito-idp:` 작업은 이 역할의 `AdminDeleteUser` 하나뿐
   - 요구사항: 14.6, 14.12, 4.8
@@ -433,7 +435,7 @@
   - 검증: `SAMV`, `BT test/memberTemplate.test.ts`
   - 게이트: D-11 수치 G3, **D-21 (계정 삭제 배포 금지)**
 
-- [~] 1.30 회원 템플릿 단언 마무리와 `verifyBuild` 명세 등록
+- [x] 1.30 회원 템플릿 단언 마무리와 `verifyBuild` 명세 등록
   - 파일: `backend/test/memberTemplate.test.ts`, `backend/scripts/verifyBuild.ts` (명세 항목만 추가)
   - 변경: 1.26~1.29의 단언을 한 파일에서 점검한다 (역할 개수와 허용 작업, `Retain` 두 개, 삭제 보호, 테이블 TTL, GSI 없음, PITR 비활성, 리전 문자열, 로그 보존 14일 이하). `MeFunction`, `AccountDeletionFunction`을 0.3의 함수별 명세에 등록하고 `esbuild` 엔트리를 `src/handlers/me.ts`, `src/handlers/accountDeletion.ts`로 연결
   - 요구사항: 4.8, 17.1
