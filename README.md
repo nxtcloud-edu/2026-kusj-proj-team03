@@ -10,7 +10,7 @@
 | --- | --- | --- | --- |
 | 웹 서비스 | ARCANA | [`feature/taro`](https://github.com/nxtcloud-edu/2026-kusj-proj-team03/tree/feature/taro) | `taro/` |
 | 소개 페이지 | ARCANA 서비스 소개 | [`feature/tarot-service-intro`](https://github.com/nxtcloud-edu/2026-kusj-proj-team03/tree/feature/tarot-service-intro) | `tarot-service-intro/` |
-| 웹 서비스 | TAROT.GG | [`work/tarot-s3`](https://github.com/nxtcloud-edu/2026-kusj-proj-team03/tree/work/tarot-gg) | `tarot-s3/` |
+| 웹 서비스 | TAROT.GG | [`work/tarot-s3`](https://github.com/nxtcloud-edu/2026-kusj-proj-team03/tree/work/tarot-s3) | `tarot-s3/` |
 | 소개 페이지 | TAROT.GG 게임형 서비스 소개 | [`feature/tarot-game-intro`](https://github.com/nxtcloud-edu/2026-kusj-proj-team03/tree/feature/tarot-game-intro) | `tarot-game-intro/` |
 
 > 통합 폴더는 각 브랜치를 독립된 하위 디렉터리로 병합하는 구성을 기준으로 합니다. 아래 실행 경로 역시 이 폴더 구조를 전제로 합니다. 병합 전에는 각 브랜치의 원본 파일을 참고하세요.
