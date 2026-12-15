@@ -1,0 +1,319 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: ARCANA AI report backend (API Gateway HTTP API, Lambda, Bedrock). Region us-east-1 only.
+
+# 이 템플릿이 만드는 것: HttpApi 1, Lambda 1(Report_Function), 로그 그룹 2, 전용 IAM 역할 1,
+# SNS 주제 1, CloudWatch 경보 3, Budget 1. 공개 리소스는 데이터 저장소를 쓰지 않는다.
+
+Parameters:
+  EnvName:
+    Type: String
+    Default: dev
+    AllowedPattern: '^[a-z][a-z0-9-]{1,15}$'
+    Description: 스택과 리소스 이름에 쓰는 환경 접두사
+
+  AllowedOrigins:
+    Type: CommaDelimitedList
+    Default: 'http://localhost:5173'
+    Description: CORS 허용 출처 목록. 와일드카드는 쓰지 않는다. 검증은 predeploy.ts가 한다.
+
+  # 직접 호출하는 Foundation Model ID만 허용한다. 지역 접두사(us., eu. 등)와 ARN은 거부한다.
+  # backend/shared/modelId.ts의 MODEL_ID_ALLOWED_PATTERN과 같은 값이다.
+  ModelId:
+    Type: String
+    Default: 'amazon.nova-lite-v1:0'
+    AllowedPattern: '^(?!(us|us-gov|eu|apac|jp|au|ca|global)\.)(?!arn:)[a-z0-9][a-z0-9-]*\.[a-z0-9][a-z0-9.-]*(:[0-9]+)?$'
+    Description: Bedrock Foundation Model ID (직접 호출)
+
+  MaxOutputTokens:
+    Type: Number
+    Default: 2000
+    MinValue: 256
+    MaxValue: 4000
+
+  Temperature:
+    Type: Number
+    Default: 0.4
+    MinValue: 0
+    MaxValue: 1
+
+  # Lambda 제한 시간(27초)에서 응답 처리 여유 2초를 뺀 25000이 상한이다.
+  BedrockTimeoutMs:
+    Type: Number
+    Default: 22000
+    MinValue: 1000
+    MaxValue: 25000
+
+  RetryAfterSeconds:
+    Type: Number
+    Default: 15
+    MinValue: 1
+    MaxValue: 120
+
+  # 비어 있으면 예약 동시성을 설정하지 않는다. 0은 비상 차단이다.
+  ReportReservedConcurrency:
+    Type: String
+    Default: ''
+    AllowedPattern: '^[0-9]*$'
+    Description: 예약 동시성(비워 두면 미설정). 계정 한도에서 설정 가능한지 배포 전에 확인한다.
+
+  BudgetLimitUsd:
+    Type: Number
+    Default: 10
+    MinValue: 1
+
+  AlertEmail:
+    Type: String
+    AllowedPattern: '^[^@\s]+@[^@\s]+\.[^@\s]+$'
+    Description: 경보와 예산 알림을 받을 이메일 주소
+
+Conditions:
+  HasReservedConcurrency: !Not [!Equals [!Ref ReportReservedConcurrency, '']]
+
+Globals:
+  Function:
+    Tags:
+      Branch: feature/taro
+  HttpApi:
+    Tags:
+      Branch: feature/taro
+
+Resources:
+  # ---------------------------------------------------------------------------
+  # 로그 그룹 (보존 14일)
+  # ---------------------------------------------------------------------------
+  ReportFunctionLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/lambda/arcana-${EnvName}-report'
+      RetentionInDays: 14
+
+  ApiAccessLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/apigateway/arcana-${EnvName}-report-api'
+      RetentionInDays: 14
+
+  # ---------------------------------------------------------------------------
+  # Report_Function 전용 IAM 역할. 관리형 AWSLambdaBasicExecutionRole은 쓰지 않는다.
+  # ---------------------------------------------------------------------------
+  ReportFunctionRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: InvokeFoundationModel
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: bedrock:InvokeModel
+                Resource: !Sub 'arn:aws:bedrock:us-east-1::foundation-model/${ModelId}'
+        - PolicyName: WriteReportLogs
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action:
+                  - logs:CreateLogStream
+                  - logs:PutLogEvents
+                Resource: !GetAtt ReportFunctionLogGroup.Arn
+
+  # ---------------------------------------------------------------------------
+  # HTTP API: 업무 경로는 POST /report 하나
+  # ---------------------------------------------------------------------------
+  ReportApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      Description: ARCANA report API
+      CorsConfiguration:
+        AllowOrigins: !Ref AllowedOrigins
+        AllowMethods:
+          - POST
+          - OPTIONS
+        AllowHeaders:
+          - content-type
+        ExposeHeaders:
+          - retry-after
+        MaxAge: 600
+      DefaultRouteSettings:
+        ThrottlingRateLimit: 5
+        ThrottlingBurstLimit: 10
+      RouteSettings:
+        'POST /report':
+          ThrottlingRateLimit: 0.5
+          ThrottlingBurstLimit: 2
+      AccessLogSettings:
+        DestinationArn: !GetAtt ApiAccessLogGroup.Arn
+        # 요청자 IP와 본문은 넣지 않는다.
+        Format: '{"requestId":"$context.requestId","routeKey":"$context.routeKey","status":"$context.status","responseLength":"$context.responseLength","integrationLatency":"$context.integrationLatency","integrationStatus":"$context.integrationStatus"}'
+
+  # ---------------------------------------------------------------------------
+  # Report_Function
+  # ---------------------------------------------------------------------------
+  ReportFunction:
+    Type: AWS::Serverless::Function
+    Metadata:
+      BuildMethod: esbuild
+      BuildProperties:
+        Minify: false
+        Target: es2022
+        Format: esm
+        OutExtension:
+          - .js=.mjs
+        # ESM에는 require가 없어, 번들에 포함된 AWS SDK 의존성의 require() 호출이 import 시 실패한다.
+        # createRequire로 require를 선언해 막는다.
+        # SAM의 esbuild 빌더는 값이 문자열 목록일 때만 `--banner:<항목>`으로 넘긴다(맵 형태는 지원하지 않는다).
+        Banner:
+          - "js=import { createRequire } from 'module';const require = createRequire(import.meta.url);"
+        Sourcemap: false
+        EntryPoints:
+          - src/handlers/report.ts
+    Properties:
+      FunctionName: !Sub 'arcana-${EnvName}-report'
+      # 템플릿이 backend/ 안에 있으므로 CodeUri './'가 backend/를 가리킨다.
+      CodeUri: ./
+      Handler: report.handler
+      Runtime: nodejs24.x
+      Architectures:
+        - x86_64
+      MemorySize: 512
+      Timeout: 27
+      Role: !GetAtt ReportFunctionRole.Arn
+      ReservedConcurrentExecutions: !If
+        - HasReservedConcurrency
+        - !Ref ReportReservedConcurrency
+        - !Ref AWS::NoValue
+      LoggingConfig:
+        LogFormat: JSON
+        ApplicationLogLevel: INFO
+        SystemLogLevel: WARN
+        LogGroup: !Ref ReportFunctionLogGroup
+      Environment:
+        Variables:
+          MODEL_ID: !Ref ModelId
+          MAX_OUTPUT_TOKENS: !Ref MaxOutputTokens
+          TEMPERATURE: !Ref Temperature
+          BEDROCK_TIMEOUT_MS: !Ref BedrockTimeoutMs
+          RETRY_AFTER_SECONDS: !Ref RetryAfterSeconds
+      Events:
+        PostReport:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref ReportApi
+            Path: /report
+            Method: POST
+
+  # ---------------------------------------------------------------------------
+  # 알림: SNS 이메일, CloudWatch 경보 3개, 월 예산
+  # ---------------------------------------------------------------------------
+  AlertTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      TopicName: !Sub 'arcana-${EnvName}-alerts'
+      Subscription:
+        - Protocol: email
+          Endpoint: !Ref AlertEmail
+
+  LambdaErrorsAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: !Sub 'arcana-${EnvName}-report-lambda-errors'
+      Namespace: AWS/Lambda
+      MetricName: Errors
+      Dimensions:
+        - Name: FunctionName
+          Value: !Ref ReportFunction
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions:
+        - !Ref AlertTopic
+
+  # Lambda가 설정 오류 등으로 500을 응답으로 돌려주는 경우는 Lambda Errors에 잡히지 않으므로
+  # 이 경보가 감지한다. 5분 합계 3건 이상일 때 울린다.
+  Api5xxAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: !Sub 'arcana-${EnvName}-report-api-5xx'
+      Namespace: AWS/ApiGateway
+      MetricName: 5xx
+      Dimensions:
+        - Name: ApiId
+          Value: !Ref ReportApi
+        - Name: Stage
+          Value: '$default'
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 3
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions:
+        - !Ref AlertTopic
+
+  # 지표 차원은 두지 않는다. Report_Function이 EMF로 기록한다.
+  BedrockThrottlesAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: !Sub 'arcana-${EnvName}-report-bedrock-throttles'
+      Namespace: Arcana/Report
+      MetricName: BedrockThrottles
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 5
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions:
+        - !Ref AlertTopic
+
+  MonthlyBudget:
+    Type: AWS::Budgets::Budget
+    Properties:
+      Budget:
+        BudgetName: !Sub 'arcana-${EnvName}-monthly'
+        BudgetType: COST
+        TimeUnit: MONTHLY
+        BudgetLimit:
+          Amount: !Ref BudgetLimitUsd
+          Unit: USD
+      NotificationsWithSubscribers:
+        - Notification:
+            NotificationType: ACTUAL
+            ComparisonOperator: GREATER_THAN
+            Threshold: 50
+            ThresholdType: PERCENTAGE
+          Subscribers:
+            - SubscriptionType: EMAIL
+              Address: !Ref AlertEmail
+        - Notification:
+            NotificationType: ACTUAL
+            ComparisonOperator: GREATER_THAN
+            Threshold: 80
+            ThresholdType: PERCENTAGE
+          Subscribers:
+            - SubscriptionType: EMAIL
+              Address: !Ref AlertEmail
+        - Notification:
+            NotificationType: ACTUAL
+            ComparisonOperator: GREATER_THAN
+            Threshold: 100
+            ThresholdType: PERCENTAGE
+          Subscribers:
+            - SubscriptionType: EMAIL
+              Address: !Ref AlertEmail
+
+Outputs:
+  ApiBaseUrl:
+    Description: VITE_API_BASE_URL에 넣을 API 기본 주소 (끝 슬래시 없음)
+    Value: !Sub 'https://${ReportApi}.execute-api.${AWS::Region}.amazonaws.com'
