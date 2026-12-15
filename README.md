@@ -20,10 +20,6 @@ npm run test       # 테스트 실행
 
 정적 호스팅에서 새로고침을 지원하려면 모든 경로를 `/index.html`로 보내는 SPA fallback이 필요합니다.
 
-## 업로드 과정에서 제외한 파일들
-
-node_modules, dist, backend/build, backend/.aws-sam: 다시 만들 수 있고 용량이 커 제외. 새 컴퓨터에서 npm ci와 npm --prefix backend ci로 설치.
-
 ## 로컬에서 네 기능 확인하기
 
 아키타입, 오늘의 미션, 타로 운세는 브라우저에서만 동작합니다. AI 신년 리포트는 로컬 개발 API가 필요합니다.

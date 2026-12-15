@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { MAJOR_ARCANA } from '../../../backend/shared/tarot/majorArcana'
 import { MISSION_CATEGORIES, MISSION_DIFFICULTIES, MISSION_MINUTES, MISSION_TEMPLATES } from '../../data/missionTemplates'
-import { buildMission, drawMissionCard, isDateKey, localDateKey } from '../../lib/mission'
+import { buildMission, isDateKey, localDateKey } from '../../lib/mission'
 
 describe('미션 문구 틀', () => {
   it('분야 5개, 난이도 3개이고 모든 조합에 문구 3개가 있다', () => {
@@ -31,18 +31,17 @@ describe('미션 문구 틀', () => {
 })
 
 describe('buildMission', () => {
-  it('같은 날짜, 분야, 난이도면 같은 미션이다', () => {
-    expect(buildMission('2026-03-01', '학업', '보통')).toEqual(buildMission('2026-03-01', '학업', '보통'))
+  it('같은 카드와 선택이면 같은 미션이다', () => {
+    expect(buildMission('2026-03-01', '학업', '보통', 5)).toEqual(buildMission('2026-03-01', '학업', '보통', 5))
   })
 
-  it('카드는 22장 안에서 나오고 키워드는 그 카드의 것이며 문구에 남은 자리표시가 없다', () => {
-    for (let day = 1; day <= 28; day++) {
-      const date = `2026-02-${String(day).padStart(2, '0')}`
+  it('사용자가 고른 카드가 그대로 미션의 카드가 되고 키워드는 그 카드의 것이며 문구에 남은 자리표시가 없다', () => {
+    for (const card of MAJOR_ARCANA) {
       for (const c of MISSION_CATEGORIES) {
         for (const d of MISSION_DIFFICULTIES) {
-          const m = buildMission(date, c, d)
-          expect(MAJOR_ARCANA).toContain(m.card)
-          expect(m.card.keywords).toContain(m.keyword)
+          const m = buildMission('2026-02-10', c, d, card.id)
+          expect(m.card).toBe(card)
+          expect(card.keywords).toContain(m.keyword)
           expect(m.text).not.toContain('{')
           expect(m.minutes).toBe(MISSION_MINUTES[d])
         }
@@ -50,16 +49,18 @@ describe('buildMission', () => {
     }
   })
 
-  it('날짜가 바뀌면 카드가 다양하게 나온다(30일 동안 10종 이상)', () => {
-    const cards = new Set<number>()
-    for (let day = 1; day <= 30; day++) cards.add(drawMissionCard(`2026-04-${String(day).padStart(2, '0')}`, '성장', '보통'))
-    expect(cards.size).toBeGreaterThanOrEqual(10)
+  it('카드가 다르면 문구가 다양하게 나온다(22장으로 한 분야와 난이도에서 22개 중 10종 이상)', () => {
+    const texts = new Set(MAJOR_ARCANA.map((c) => buildMission('2026-04-01', '성장', '보통', c.id).text))
+    expect(texts.size).toBeGreaterThanOrEqual(10)
   })
 
   it('입력이 올바르지 않으면 던진다', () => {
-    expect(() => buildMission('2026-02-30', '학업', '보통')).toThrow()
-    expect(() => buildMission('2026-02-01', '없음' as never, '보통')).toThrow()
-    expect(() => buildMission('2026-02-01', '학업', '없음' as never)).toThrow()
+    expect(() => buildMission('2026-02-30', '학업', '보통', 1)).toThrow()
+    expect(() => buildMission('2026-02-01', '없음' as never, '보통', 1)).toThrow()
+    expect(() => buildMission('2026-02-01', '학업', '없음' as never, 1)).toThrow()
+    expect(() => buildMission('2026-02-01', '학업', '보통', 22)).toThrow()
+    expect(() => buildMission('2026-02-01', '학업', '보통', -1)).toThrow()
+    expect(() => buildMission('2026-02-01', '학업', '보통', 1.5)).toThrow()
   })
 })
 

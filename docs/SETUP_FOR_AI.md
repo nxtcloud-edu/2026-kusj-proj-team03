@@ -84,8 +84,8 @@ curl -s -X POST http://localhost:5173/api/report -H 'content-type: application/j
 
 브라우저에서 `http://localhost:5173`을 열어 네 기능을 눌러 본다.
 - `/archetype`: 질문 7개에 답하면 카드와 해석이 나온다.
-- `/mission`: 분야와 난이도를 고르고 "카드 뽑기".
-- `/fortune`: 분야를 고르고 "카드 뽑기", "다시 뽑기".
+- `/mission`: 분야와 난이도를 고르고 "카드 펼치기"를 누르면 뒷면 카드 22장이 펼쳐진다. 한 장을 고르면 미션이 나온다.
+- `/fortune`: 분야를 고르고 "카드 펼치기", 카드를 고르면 해석이 나온다. "다시 뽑기"는 카드를 새로 섞어 펼친다.
 - `/report`: 세 칸을 채우고 "리포트 받기"(가짜 응답이 나온다).
 
 ### A-4. 원격 서버에서 실행할 때의 문제
@@ -266,6 +266,7 @@ curl -s -o /dev/null -w "%{http_code}\n" -X POST $E/report -H 'Origin: http://ev
 scripts/redeploy-frontend.sh <bucket>              # EC2에서 실행하면 현재 공개 IP를 자동으로 읽는다
 scripts/redeploy-frontend.sh <bucket> --dry-run    # 빌드까지만 하고 S3는 바꾸지 않는다(변경 예정 목록만 출력)
 scripts/redeploy-frontend.sh <bucket> --host <주소> # 다른 머신에서 실행하거나 도메인을 쓸 때
+scripts/redeploy-frontend.sh <bucket> --verify-only # 올리지 않고 배포된 사이트만 검증(주소, 앱 화면, 카드 이미지 22장)
 ```
 
 스크립트가 하는 일: 주소 결정과 형식 확인, API 서버의 `/health`와 CORS(사이트 출처 허용) 확인, 새 주소로 빌드(`dist/error.html` = `dist/index.html`), 빌드 결과에 새 주소만 들어 있는지 확인, S3 동기화와 오류 문서 설정, 배포 후 검증. **API 서버에 닿지 않으면 빌드와 업로드 전에 멈춘다**(잘못된 주소로 정상 사이트를 덮어쓰지 않는다).

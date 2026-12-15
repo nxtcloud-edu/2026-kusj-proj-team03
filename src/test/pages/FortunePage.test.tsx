@@ -1,78 +1,110 @@
 import { cleanup, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { FORTUNE, FORTUNE_CATEGORIES } from '../../../backend/shared/tarot/fortune'
 import { MAJOR_ARCANA } from '../../../backend/shared/tarot/majorArcana'
-import { drawFortune, randomIndex } from '../../lib/fortune'
-import { renderAt } from './helpers'
+import { TAROT_IMAGE_FILES } from '../../data/tarotImages'
+import { shuffleCards } from '../../lib/spread'
+import { mockReducedMotion, renderAt } from './helpers'
 
+const ORDER = shuffleCards(() => 0)
+
+let restoreMotion: () => void = () => {}
+
+beforeEach(() => {
+  restoreMotion = mockReducedMotion(true) // 모션 없이 바로 카드를 고를 수 있게 한다(모션 자체는 CardSpread 테스트가 확인)
+  vi.spyOn(crypto, 'getRandomValues').mockImplementation(((a: Uint32Array) => {
+    a[0] = 0
+    return a
+  }) as never)
+})
 afterEach(() => {
   cleanup()
+  restoreMotion()
   vi.restoreAllMocks()
 })
 
 describe('FortunePage', () => {
-  it('다섯 분야를 고르게 하고 고르기 전에는 뽑을 수 없다', () => {
+  it('다섯 분야를 고르게 하고 고르기 전에는 카드를 펼칠 수 없다', () => {
     renderAt('/fortune')
     expect(screen.getAllByRole('radio').map((r) => r.parentElement?.textContent)).toEqual([...FORTUNE_CATEGORIES])
-    expect(screen.getByRole('button', { name: '카드 뽑기' })).toBeDisabled()
-    expect(screen.queryByRole('button', { name: '다시 뽑기' })).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: '카드 펼치기' })).toBeDisabled()
+    expect(screen.queryByRole('group', { name: /카드를 한 장 골라/ })).not.toBeInTheDocument()
   })
 
-  it('뽑은 카드의 해당 분야 해석을 보여 주고, 다시 뽑기는 같은 분야에서 다시 뽑는다', async () => {
-    const picks = [3, 17]
-    vi.spyOn(crypto, 'getRandomValues').mockImplementation(((a: Uint32Array) => {
-      a[0] = picks.shift() ?? 0
-      return a
-    }) as never)
+  it('펼치면 뒷면 카드 22장이 나오고 어떤 카드인지는 보이지 않는다', async () => {
     renderAt('/fortune')
     const user = userEvent.setup()
     await user.click(screen.getByRole('radio', { name: '금전운' }))
-    await user.click(screen.getByRole('button', { name: '카드 뽑기' }))
-    expect(screen.getByRole('heading', { level: 2, name: `금전운 · ${MAJOR_ARCANA[3].name}` })).toBeInTheDocument()
-    expect(screen.getByText(FORTUNE[3].금전운)).toBeInTheDocument()
-    await user.click(screen.getByRole('button', { name: '다시 뽑기' }))
-    expect(screen.getByRole('heading', { level: 2, name: `금전운 · ${MAJOR_ARCANA[17].name}` })).toBeInTheDocument()
-    expect(screen.getByText(FORTUNE[17].금전운)).toBeInTheDocument()
-    expect(screen.getByRole('complementary', { name: '이용 안내' })).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: '카드 펼치기' }))
+    const group = screen.getByRole('group', { name: /카드를 한 장 골라/ })
+    expect(group.querySelectorAll('button')).toHaveLength(22)
+    for (const card of MAJOR_ARCANA) expect(screen.queryByText(card.name)).not.toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: /^금전운 · / })).not.toBeInTheDocument()
   })
 
-  it('분야를 바꾸면 이전 결과가 사라진다', async () => {
+  it('고른 자리의 카드로 그 분야의 해석이 나오고 결과 제목으로 포커스가 옮겨 간다', async () => {
+    renderAt('/fortune')
+    const user = userEvent.setup()
+    await user.click(screen.getByRole('radio', { name: '금전운' }))
+    await user.click(screen.getByRole('button', { name: '카드 펼치기' }))
+    await user.click(screen.getByRole('button', { name: '12번째 카드' }))
+    const card = MAJOR_ARCANA[ORDER[11]]
+    const heading = screen.getByRole('heading', { level: 2, name: `금전운 · ${card.name}` })
+    expect(heading).toHaveFocus()
+    expect(screen.getByText(FORTUNE[card.id].금전운)).toBeInTheDocument()
+    const faces = document.querySelectorAll('figure img')
+    expect(faces).toHaveLength(1)
+    expect(faces[0].getAttribute('src')).toBe(`/tarot/00_Major/${TAROT_IMAGE_FILES[card.id]}`)
+    expect(screen.getByRole('complementary', { name: '이용 안내' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: '12번째 카드, 선택함' })).toHaveAttribute('aria-pressed', 'true')
+  })
+
+  it('다시 뽑기는 같은 분야로 카드를 새로 섞어 펼치고 이전 결과를 지운다', async () => {
     renderAt('/fortune')
     const user = userEvent.setup()
     await user.click(screen.getByRole('radio', { name: '연애운' }))
-    await user.click(screen.getByRole('button', { name: '카드 뽑기' }))
-    expect(screen.getByRole('heading', { level: 2, name: /^연애운 · / })).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: '카드 펼치기' }))
+    await user.click(screen.getByRole('button', { name: '1번째 카드' }))
+    await user.click(screen.getByRole('button', { name: '다시 뽑기' }))
+    expect(screen.queryByRole('heading', { name: /^연애운 · / })).not.toBeInTheDocument()
+    expect(screen.getByRole('radio', { name: '연애운' })).toBeChecked()
+    await user.click(screen.getByRole('button', { name: '22번째 카드' }))
+    const card = MAJOR_ARCANA[ORDER[21]]
+    expect(screen.getByRole('heading', { level: 2, name: `연애운 · ${card.name}` })).toBeInTheDocument()
+    expect(screen.getByText(FORTUNE[card.id].연애운)).toBeInTheDocument()
+  })
+
+  it('분야를 바꾸면 펼친 카드와 결과가 사라진다', async () => {
+    renderAt('/fortune')
+    const user = userEvent.setup()
+    await user.click(screen.getByRole('radio', { name: '연애운' }))
+    await user.click(screen.getByRole('button', { name: '카드 펼치기' }))
+    await user.click(screen.getByRole('button', { name: '1번째 카드' }))
     await user.click(screen.getByRole('radio', { name: '학업운' }))
-    expect(screen.queryByRole('heading', { level: 2, name: /^연애운 · / })).not.toBeInTheDocument()
-  })
-})
-
-describe('lib/fortune', () => {
-  it('drawFortune은 22장 모두에서 5개 분야 문구를 돌려준다', () => {
-    for (let i = 0; i < 22; i++) {
-      for (const c of FORTUNE_CATEGORIES) {
-        const d = drawFortune(c, () => i)
-        expect(d.card.id).toBe(i)
-        expect(d.text).toBe(FORTUNE[d.card.id][c])
-      }
-    }
+    expect(screen.queryByRole('heading', { name: /^연애운 · / })).not.toBeInTheDocument()
+    expect(screen.queryByRole('group', { name: /카드를 한 장 골라/ })).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: '카드 펼치기' })).toBeEnabled()
   })
 
-  it('randomIndex는 범위 안의 정수만 돌려주고 치우친 값(거부 구간)은 다시 뽑는다', () => {
-    const seq = [0xffffffff, 0xfffffffe, 5]
-    expect(randomIndex(22, () => seq.shift() as number)).toBe(5 % 22)
-    for (let i = 0; i < 200; i++) {
-      const v = randomIndex(22)
-      expect(Number.isInteger(v) && v >= 0 && v < 22).toBe(true)
-    }
-    expect(() => randomIndex(0)).toThrow()
-    expect(() => randomIndex(1.5)).toThrow()
+  it('키보드만으로 카드를 고를 수 있다', async () => {
+    renderAt('/fortune')
+    const user = userEvent.setup()
+    await user.click(screen.getByRole('radio', { name: '진로운' }))
+    await user.click(screen.getByRole('button', { name: '카드 펼치기' }))
+    screen.getByRole('button', { name: '1번째 카드' }).focus()
+    await user.keyboard('{End}{Enter}')
+    const card = MAJOR_ARCANA[ORDER[21]]
+    expect(screen.getByRole('heading', { level: 2, name: `진로운 · ${card.name}` })).toBeInTheDocument()
   })
 
-  it('randomIndex는 22개 값을 모두 낼 수 있다', () => {
-    const seen = new Set<number>()
-    for (let i = 0; i < 22; i++) seen.add(randomIndex(22, () => i))
-    expect(seen.size).toBe(22)
+  it('선택과 결과를 브라우저 저장소에 쓰지 않는다', async () => {
+    const set = vi.spyOn(Storage.prototype, 'setItem')
+    renderAt('/fortune')
+    const user = userEvent.setup()
+    await user.click(screen.getByRole('radio', { name: '대인관계운' }))
+    await user.click(screen.getByRole('button', { name: '카드 펼치기' }))
+    await user.click(screen.getByRole('button', { name: '6번째 카드' }))
+    expect(set).not.toHaveBeenCalled()
   })
 })

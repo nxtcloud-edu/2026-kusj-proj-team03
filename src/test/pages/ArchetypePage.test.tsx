@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 import { MAJOR_ARCANA } from '../../../backend/shared/tarot/majorArcana'
 import { ARCHETYPE_QUESTIONS } from '../../data/archetypeQuestions'
 import { ARCHETYPE_READINGS } from '../../data/archetypeReadings'
+import { TAROT_IMAGE_FILES } from '../../data/tarotImages'
 import { pickArchetype } from '../../lib/archetype'
 import { renderAt } from './helpers'
 
@@ -51,6 +52,9 @@ describe('ArchetypePage', () => {
     expect(screen.getByText(reading.tryThis)).toBeInTheDocument()
     expect(screen.getByRole('complementary', { name: '이용 안내' })).toBeInTheDocument()
     expect(screen.getByLabelText(`${card.id}번 ${card.name} 카드`)).toBeInTheDocument()
+    const faces = document.querySelectorAll('figure img')
+    expect(faces).toHaveLength(1)
+    expect(faces[0].getAttribute('src')).toBe(`/tarot/00_Major/${TAROT_IMAGE_FILES[card.id]}`)
   })
 
   it('같은 답이면 항상 같은 결과이고, 다시 해 보기는 처음 질문으로 돌아간다', async () => {

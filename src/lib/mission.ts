@@ -1,5 +1,5 @@
 import { MAJOR_ARCANA } from '../../backend/shared/tarot/majorArcana'
-import type { CardId, MajorArcanaCard } from '../../backend/shared/tarot/majorArcana'
+import type { MajorArcanaCard } from '../../backend/shared/tarot/majorArcana'
 import { MISSION_CATEGORIES, MISSION_DIFFICULTIES, MISSION_MINUTES, MISSION_TEMPLATES } from '../data/missionTemplates'
 import type { MissionCategory, MissionDifficulty } from '../data/missionTemplates'
 
@@ -47,16 +47,12 @@ function hash(text: string): number {
   return h >>> 0
 }
 
-/** 같은 날짜, 분야, 난이도면 같은 카드다. 분야나 난이도를 바꾸면 다른 카드가 나올 수 있다. */
-export function drawMissionCard(date: string, category: MissionCategory, difficulty: MissionDifficulty): CardId {
-  return (hash(`${date}|${category}|${difficulty}`) % MAJOR_ARCANA.length) as CardId
-}
-
-export function buildMission(date: string, category: MissionCategory, difficulty: MissionDifficulty): Mission {
+/** 사용자가 고른 카드와 날짜, 분야, 난이도로 미션을 만든다. 같은 카드와 선택이면 같은 미션이다. */
+export function buildMission(date: string, category: MissionCategory, difficulty: MissionDifficulty, cardId: number): Mission {
   if (!isDateKey(date) || !isMissionCategory(category) || !isMissionDifficulty(difficulty)) throw new Error('invalid mission input')
-  const id = drawMissionCard(date, category, difficulty)
-  const card = MAJOR_ARCANA[id]
-  const keyword = card.keywords[hash(`${date}|${id}`) % card.keywords.length]
-  const template = MISSION_TEMPLATES[category][difficulty][id % 3]
+  const card = MAJOR_ARCANA.find((c) => c.id === cardId)
+  if (!card) throw new Error('invalid card')
+  const keyword = card.keywords[hash(`${date}|${card.id}`) % card.keywords.length]
+  const template = MISSION_TEMPLATES[category][difficulty][card.id % 3]
   return { date, category, difficulty, card, keyword, minutes: MISSION_MINUTES[difficulty], text: template.replaceAll('{kw}', keyword) }
 }
