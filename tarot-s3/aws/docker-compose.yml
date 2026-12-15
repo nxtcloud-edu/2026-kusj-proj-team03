@@ -1,0 +1,84 @@
+# 로컬 테스트 환경(AWS 계정·API Key 불필요).
+#   docker compose up --build
+#   프론트 http://localhost:5173  API http://localhost:3000
+# 구성: MySQL 8.4 + 마이그레이션 + Express + Gemini Lambda(Mock) + Bedrock Lambda(Mock)
+# 백엔드는 Function URL 모드(인증 없음)로 로컬 Lambda 에뮬레이터를 호출한다.
+# 실제 Gemini를 쓰려면 gemini-lambda의 MOCK_AI를 false로 바꾸고 GEMINI_API_KEY를 .env에 넣는다.
+name: tarot-gg
+
+services:
+  frontend:
+    build: { context: ., dockerfile: frontend/Dockerfile }
+    ports:
+      - "127.0.0.1:5173:80"
+    depends_on:
+      backend: { condition: service_started }
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: ${LOCAL_DB_ROOT_PASSWORD:-local-root-pw}
+      MYSQL_DATABASE: tarotapp
+      MYSQL_USER: tarot
+      MYSQL_PASSWORD: ${LOCAL_DB_PASSWORD:-local-tarot-pw}
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    ports:
+      - "127.0.0.1:3307:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  migrate:
+    build: { context: ., dockerfile: backend/Dockerfile }
+    command: ["node", "dist/database/migrate.js"]
+    environment: &db-env
+      DB_HOST: mysql
+      DB_PORT: "3306"
+      DB_USER: tarot
+      DB_PASSWORD: ${LOCAL_DB_PASSWORD:-local-tarot-pw}
+      DB_NAME: tarotapp
+    depends_on:
+      mysql: { condition: service_healthy }
+
+  backend:
+    build: { context: ., dockerfile: backend/Dockerfile }
+    environment:
+      <<: *db-env
+      NODE_ENV: development
+      PORT: "3000"
+      CORS_ORIGINS: http://localhost:5173
+      LAMBDA_INVOKE_MODE: url
+      LAMBDA_URL_AUTH: none
+      GEMINI_FUNCTION_URL: http://gemini-lambda:9001
+      NOVA_FUNCTION_URL: http://nova-lambda:9002
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      gemini-lambda: { condition: service_started }
+      nova-lambda: { condition: service_started }
+
+  gemini-lambda:
+    build: { context: ., dockerfile: scripts/local/Dockerfile.gemini }
+    environment:
+      <<: *db-env
+      GEMINI_LAMBDA_HOST: 0.0.0.0
+      MOCK_AI: "true"
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+    depends_on:
+      mysql: { condition: service_healthy }
+
+  nova-lambda:
+    build: { context: ., dockerfile: scripts/local/Dockerfile.bedrock }
+    environment:
+      <<: *db-env
+      NOVA_LAMBDA_HOST: 0.0.0.0
+      MOCK_AI: "true"
+    depends_on:
+      mysql: { condition: service_healthy }
+
+volumes:
+  mysql-data:

@@ -1,0 +1,30 @@
+node_modules/
+dist/
+build/
+.venv/
+.tools/
+__pycache__/
+.pytest_cache/
+*.pyc
+.env
+.env.*
+!.env.example
+*.log
+_*.txt
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+terraform.tfvars
+crash.log
+
+# 패키징 때 내려받는 RDS CA 번들
+lambda/layers/pymysql/global-bundle.pem
+
+*.tfvars.json
+*.auto.tfvars
+*.tfplan
+*.key
+*.pem
+*.zip

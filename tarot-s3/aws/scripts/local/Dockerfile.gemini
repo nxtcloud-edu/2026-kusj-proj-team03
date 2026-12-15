@@ -1,0 +1,11 @@
+# 로컬 Gemini Lambda 에뮬레이터(빌드 컨텍스트: 저장소 루트)
+FROM node:22-alpine
+WORKDIR /app
+COPY lambda/gemini/package.json lambda/gemini/package-lock.json lambda/gemini/
+RUN cd lambda/gemini && npm ci --omit=dev
+COPY lambda/gemini lambda/gemini
+COPY lambda/shared lambda/shared
+COPY scripts/local/gemini-lambda-server.mjs scripts/local/
+USER node
+EXPOSE 9001
+CMD ["node", "scripts/local/gemini-lambda-server.mjs"]
