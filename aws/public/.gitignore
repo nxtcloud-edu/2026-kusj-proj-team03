@@ -1,0 +1,12 @@
+*.zip
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+__pycache__/
+*.pyc
+work/t26/images.json
+work/t26/index.html
+work/t26/runner.py
+work/t26/preview/

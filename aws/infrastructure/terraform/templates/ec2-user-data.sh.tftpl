@@ -1,0 +1,179 @@
+#!/bin/bash
+# EC2(Amazon Linux 2023, arm64) 초기 설정: Node.js 22, systemd 서비스, CloudWatch Agent, 배포 스크립트.
+# 앱 코드는 여기서 받지 않는다. scripts/deploy-backend.ps1 이 S3에 올린 뒤 SSM Run Command로 tarot-deploy를 실행한다.
+set -euo pipefail
+exec > >(tee -a /var/log/tarot-gg-bootstrap.log) 2>&1
+
+dnf --setopt=retries=6 install -y amazon-cloudwatch-agent tar xz logrotate
+export PATH=/usr/local/bin:/usr/bin:/usr/sbin:/bin:/sbin
+
+# ---- Node.js 22 (nodejs.org 공식 바이너리, SHA256 검증)
+ARCH=$(uname -m); [ "$ARCH" = "aarch64" ] && NARCH=arm64 || NARCH=x64
+BASE=https://nodejs.org/dist/latest-v22.x
+cd /tmp
+curl --retry 5 --retry-all-errors -fsSLO "$BASE/SHASUMS256.txt"
+FILE=$(grep -oE "node-v22\.[0-9]+\.[0-9]+-linux-$NARCH\.tar\.xz" SHASUMS256.txt | head -n1)
+curl --retry 5 --retry-all-errors -fsSLO "$BASE/$FILE"
+grep " $FILE\$" SHASUMS256.txt | sha256sum -c -
+tar -xJf "$FILE" -C /usr/local --strip-components=1
+node --version
+
+# ---- 앱 사용자와 폴더
+id tarot >/dev/null 2>&1 || useradd --system --create-home --home-dir /opt/tarot-gg --shell /sbin/nologin tarot
+install -d -o tarot -g tarot /opt/tarot-gg/releases /var/log/tarot-gg
+install -d -m 750 -o root -g tarot /etc/tarot-gg
+
+# ---- 환경변수(비밀번호·API Key는 넣지 않는다. DB 비밀은 Secrets Manager ARN으로 읽는다)
+cat > /etc/tarot-gg/backend.env <<'ENV'
+NODE_ENV=production
+PORT=${backend_port}
+AWS_REGION=${region}
+DB_HOST=${db_host}
+DB_PORT=${db_port}
+DB_NAME=tarotapp
+DB_SECRET_ARN=${app_secret}
+ORIGIN_TLS_SECRET_ARN=${tls_arn}
+ORIGIN_TLS_HOSTNAME=${tls_name}
+DB_SSL=rds
+CORS_ORIGINS=${cors_origins}
+ORIGIN_VERIFY_SECRET=${origin_verify_secret}
+TRUST_PROXY_HOPS=1
+LAMBDA_INVOKE_MODE=${invoke_mode}
+LAMBDA_URL_AUTH=iam
+GEMINI_FUNCTION_NAME=${gemini_function}
+NOVA_FUNCTION_NAME=${nova_function}
+GEMINI_FUNCTION_URL=${gemini_url}
+NOVA_FUNCTION_URL=${nova_url}
+AI_STALE_SECONDS=${ai_stale_seconds}
+AI_RATE_LIMIT_PER_MINUTE=${ai_rate_limit}
+ENV
+chown root:tarot /etc/tarot-gg/backend.env
+chmod 640 /etc/tarot-gg/backend.env
+cat > /etc/tarot-gg/migration.env <<'MIGRATE'
+DB_SECRET_ARN=${db_secret_arn}
+WORKER_SECRET_ARN=${worker_secret}
+APP_SECRET_ARN=${app_secret}
+MIGRATE
+chown root:tarot /etc/tarot-gg/migration.env
+chmod 640 /etc/tarot-gg/migration.env
+
+# ---- systemd 서비스
+cat > /etc/systemd/system/tarot-gg.service <<'UNIT'
+[Unit]
+Description=TAROT.GG Express API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=tarot
+Group=tarot
+WorkingDirectory=/opt/tarot-gg/current
+EnvironmentFile=/etc/tarot-gg/backend.env
+ExecStart=/usr/local/bin/node dist/server.js
+Restart=always
+RestartSec=3
+StandardOutput=append:/var/log/tarot-gg/backend.log
+StandardError=append:/var/log/tarot-gg/backend.log
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/log/tarot-gg
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
+UNIT
+systemctl daemon-reload
+systemctl enable tarot-gg.service
+
+# ---- 배포 스크립트: S3의 릴리스를 받아 설치 → 마이그레이션 → 전환 → 헬스체크, 실패하면 이전 버전으로 되돌린다
+cat > /usr/local/bin/tarot-deploy <<'DEPLOY'
+#!/bin/bash
+set -euo pipefail
+KEY="$1"                                   # 예: backend/releases/20260101-120000.tgz
+BUCKET="${artifacts_bucket}"
+REL=/opt/tarot-gg/releases/$(date +%Y%m%d-%H%M%S)
+PREV=$(readlink -e /opt/tarot-gg/current 2>/dev/null || true)
+install -d -o tarot -g tarot "$REL"
+STAGE=$(mktemp -d)
+trap 'rm -f "$STAGE/release.tgz"; rmdir "$STAGE"' EXIT
+aws s3 cp "s3://$BUCKET/$KEY" "$STAGE/release.tgz" --only-show-errors
+tar -xzf "$STAGE/release.tgz" -C "$REL" 
+chown -R tarot:tarot "$REL"
+cd "$REL"
+sudo -u tarot env PATH=/usr/local/bin:/usr/bin:/bin HOME=/opt/tarot-gg /usr/local/bin/npm ci --omit=dev --no-audit --no-fund --ignore-scripts
+# 마이그레이션은 데이터를 지우지 않으며, 이미 적용된 파일은 건너뛴다
+if [ "$${2:-}" != "--app-only" ]; then
+  sudo -u tarot bash -ec 'set -a; . /etc/tarot-gg/backend.env; . /etc/tarot-gg/migration.env; set +a; /usr/local/bin/node dist/database/migrate.js; /usr/local/bin/node dist/database/provision.js' < /dev/null
+fi
+ln -sfn "$REL" /opt/tarot-gg/current
+systemctl restart tarot-gg
+PORT=$(grep '^PORT=' /etc/tarot-gg/backend.env | cut -d= -f2)
+for i in $(seq 1 20); do
+  HOST=$(grep '^ORIGIN_TLS_HOSTNAME=' /etc/tarot-gg/backend.env | cut -d= -f2)
+  if [ -n "$HOST" ]; then
+    curl -fsS --max-time 3 --resolve "$HOST:$PORT:127.0.0.1" "https://$HOST:$PORT/health" >/dev/null && { echo "deploy ok: $REL"; exit 0; }
+  else
+    curl -fsS --max-time 3 "http://127.0.0.1:$PORT/health" >/dev/null && { echo "deploy ok: $REL"; exit 0; }
+  fi
+  sleep 2
+done
+echo "health check failed, rolling back to $PREV" >&2
+if [ -n "$PREV" ]; then ln -sfn "$PREV" /opt/tarot-gg/current; systemctl restart tarot-gg; else systemctl stop tarot-gg; fi
+exit 1
+DEPLOY
+chmod 755 /usr/local/bin/tarot-deploy
+
+# ---- 레거시 공유 결과 이전: scripts/import-legacy.ps1 이 S3에 올린 shares.db를 읽어 RDS에 넣는다
+cat > /usr/local/bin/tarot-import-legacy <<'IMPORT'
+#!/bin/bash
+set -euo pipefail
+FILE=$(mktemp)
+trap 'rm -f "$FILE"' EXIT
+aws s3 cp "s3://${artifacts_bucket}/backend/legacy/shares.db" "$FILE" --only-show-errors
+chown tarot:tarot "$FILE"
+chmod 600 "$FILE" 
+cd /opt/tarot-gg/current
+sudo -u tarot bash -c 'set -a; . /etc/tarot-gg/backend.env; set +a; /usr/local/bin/node dist/database/importLegacyShares.js "$1"' _ "$FILE" < /dev/null
+IMPORT
+chmod 755 /usr/local/bin/tarot-import-legacy
+
+# ---- 로그 회전
+cat > /etc/logrotate.d/tarot-gg <<'ROT'
+/var/log/tarot-gg/*.log {
+  daily
+  rotate 7
+  compress
+  missingok
+  notifempty
+  copytruncate
+}
+ROT
+
+# ---- CloudWatch Agent: 앱 로그와 메모리/디스크 지표
+cat > /opt/aws/amazon-cloudwatch-agent/etc/amazon-cloudwatch-agent.json <<'CW'
+{
+  "agent": { "metrics_collection_interval": 60 },
+  "logs": {
+    "logs_collected": {
+      "files": {
+        "collect_list": [
+          { "file_path": "/var/log/tarot-gg/backend.log", "log_group_name": "${backend_log_group}", "log_stream_name": "{instance_id}", "timezone": "UTC" },
+          { "file_path": "/var/log/tarot-gg-bootstrap.log", "log_group_name": "${backend_log_group}", "log_stream_name": "{instance_id}-bootstrap" }
+        ]
+      }
+    }
+  },
+  "metrics": {
+    "namespace": "TarotGG/EC2",
+    "append_dimensions": { "InstanceId": "$${aws:InstanceId}" },
+    "metrics_collected": {
+      "mem": { "measurement": ["mem_used_percent"] },
+      "disk": { "measurement": ["used_percent"], "resources": ["/"] }
+    }
+  }
+}
+CW
+/opt/aws/amazon-cloudwatch-agent/bin/amazon-cloudwatch-agent-ctl -a fetch-config -m ec2 -s -c file:/opt/aws/amazon-cloudwatch-agent/etc/amazon-cloudwatch-agent.json
+
+echo "bootstrap done"

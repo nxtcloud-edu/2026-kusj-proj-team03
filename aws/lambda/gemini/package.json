@@ -1,0 +1,21 @@
+{
+  "name": "tarot-gg-gemini-lambda",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.js\""
+  },
+  "dependencies": {
+    "@google/genai": "^3.9.0",
+    "mysql2": "^3.26.6",
+    "aws-ssl-profiles": "1.1.2"
+  },
+  "devDependencies": {
+    "@aws-sdk/client-secrets-manager": "^3.1189.0"
+  }
+}

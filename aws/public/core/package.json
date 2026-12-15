@@ -1,0 +1,11 @@
+{
+  "name": "tarot-gg-public-core",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --experimental-transform-types --test test.mjs"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "InvokeAiLambdas",
+      "Effect": "Allow",
+      "Action": [
+        "lambda:InvokeFunction"
+      ],
+      "Resource": [
+        "arn:aws:lambda:REGION:ACCOUNT_ID:function:tarot-gg-prod-gemini",
+        "arn:aws:lambda:REGION:ACCOUNT_ID:function:tarot-gg-prod-nova"
+      ]
+    },
+    {
+      "Sid": "ReadDbSecret",
+      "Effect": "Allow",
+      "Action": "secretsmanager:GetSecretValue",
+      "Resource": [
+        "arn:aws:secretsmanager:REGION:ACCOUNT_ID:secret:tarot-gg-prod/mysql-app-XXXXXX",
+        "arn:aws:secretsmanager:REGION:ACCOUNT_ID:secret:ORIGIN_TLS-XXXXXX"
+      ]
+    },
+    {
+      "Sid": "ReadReleaseArtifacts",
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::tarot-gg-prod-artifacts-XXXXXXXX/backend/*"
+    },
+    {
+      "Sid": "InitializeDbUsers",
+      "Effect": "Allow",
+      "Action": "secretsmanager:PutSecretValue",
+      "Resource": [
+        "arn:aws:secretsmanager:REGION:ACCOUNT_ID:secret:tarot-gg-prod/mysql-worker-XXXXXX",
+        "arn:aws:secretsmanager:REGION:ACCOUNT_ID:secret:tarot-gg-prod/mysql-app-XXXXXX"
+      ],
+      "Condition": {
+        "DateLessThan": {
+          "aws:CurrentTime": "BOOTSTRAP_UNTIL_UTC"
+        }
+      }
+    },
+    {
+      "Sid": "BootstrapRead",
+      "Effect": "Allow",
+      "Action": "secretsmanager:GetSecretValue",
+      "Resource": [
+        "arn:aws:secretsmanager:REGION:ACCOUNT_ID:secret:rds!db-XXXXXXXX",
+        "arn:aws:secretsmanager:REGION:ACCOUNT_ID:secret:tarot-gg-prod/mysql-worker-XXXXXX"
+      ],
+      "Condition": {
+        "DateLessThan": {
+          "aws:CurrentTime": "BOOTSTRAP_UNTIL_UTC"
+        }
+      }
+    }
+  ]
+}
