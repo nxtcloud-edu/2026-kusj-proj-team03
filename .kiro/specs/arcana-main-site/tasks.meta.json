@@ -1,0 +1,563 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 `git fetch` 실행 후 README 기준선 확인": [
+      {
+        "executionId": "43509ced-f20a-4aa6-9802-185f3a694c08",
+        "chatSessionId": "sess_b0e5af8d-3a3e-4a62-ab95-5d629a2b584d",
+        "timestamp": 1797084459711
+      },
+      {
+        "executionId": "43509ced-f20a-4aa6-9802-185f3a694c08",
+        "chatSessionId": "sess_b0e5af8d-3a3e-4a62-ab95-5d629a2b584d",
+        "timestamp": 1797084484388
+      }
+    ],
+    "1.2 의존성 설치와 `package.json` 스크립트 추가": [
+      {
+        "executionId": "65410c7a-7d85-4b91-98ac-26286dda2d66",
+        "chatSessionId": "sess_6be890a9-d845-480a-b4b1-e5dada517367",
+        "timestamp": 1797084523681
+      },
+      {
+        "executionId": "65410c7a-7d85-4b91-98ac-26286dda2d66",
+        "chatSessionId": "sess_6be890a9-d845-480a-b4b1-e5dada517367",
+        "timestamp": 1797084570330
+      }
+    ],
+    "1.3 Vite, Tailwind, Vitest 설정과 테스트 setup 작성": [
+      {
+        "executionId": "6bc44584-fff9-4ba3-8ec6-058de7d4545e",
+        "chatSessionId": "sess_ebbe6849-7d3b-41a2-86af-5107f8e1f94a",
+        "timestamp": 1797084705161
+      },
+      {
+        "executionId": "6bc44584-fff9-4ba3-8ec6-058de7d4545e",
+        "chatSessionId": "sess_ebbe6849-7d3b-41a2-86af-5107f8e1f94a",
+        "timestamp": 1797084775289
+      }
+    ],
+    "1.4 Vite 템플릿 예시 화면 제거와 `index.html` 수정": [
+      {
+        "executionId": "4f0d4d81-babf-4863-8dc5-837501255f78",
+        "chatSessionId": "sess_81496f6f-c578-4f04-9d6a-ed34e37ef869",
+        "timestamp": 1797084899400
+      },
+      {
+        "executionId": "4f0d4d81-babf-4863-8dc5-837501255f78",
+        "chatSessionId": "sess_81496f6f-c578-4f04-9d6a-ed34e37ef869",
+        "timestamp": 1797084919933
+      }
+    ],
+    "1. 프로젝트 기반 설정과 템플릿 화면 제거": [
+      {
+        "executionId": "4f0d4d81-babf-4863-8dc5-837501255f78",
+        "chatSessionId": "sess_81496f6f-c578-4f04-9d6a-ed34e37ef869",
+        "timestamp": 1797084920189
+      }
+    ],
+    "2. Checkpoint - 기반 설정 확인": [
+      {
+        "executionId": "78c86d0a-54a9-4363-9575-cd04763f99d7",
+        "chatSessionId": "sess_4a0c9da1-bbcc-4c27-8554-c3b41d05925a",
+        "timestamp": 1797084990282
+      },
+      {
+        "executionId": "78c86d0a-54a9-4363-9575-cd04763f99d7",
+        "chatSessionId": "sess_4a0c9da1-bbcc-4c27-8554-c3b41d05925a",
+        "timestamp": 1797085019241
+      }
+    ],
+    "3.1 `src/index.css`에 Tailwind 연동과 `@theme` 토큰 정의": [
+      {
+        "executionId": "f3930e4c-2c5c-4dea-824b-dbaaa873f822",
+        "chatSessionId": "sess_68bbc58f-2b84-47b4-acfc-6a2d03cc0690",
+        "timestamp": 1797085098909
+      },
+      {
+        "executionId": "f3930e4c-2c5c-4dea-824b-dbaaa873f822",
+        "chatSessionId": "sess_68bbc58f-2b84-47b4-acfc-6a2d03cc0690",
+        "timestamp": 1797085136566
+      }
+    ],
+    "3.2 `src/data/theme.ts`와 `src/data/colorPairs.ts` 작성": [
+      {
+        "executionId": "7a55da68-b8b1-4db7-a3a7-7c4aeca485e4",
+        "chatSessionId": "sess_e84c383b-7341-48ce-9f01-e15d61a4c4f8",
+        "timestamp": 1797085688746
+      },
+      {
+        "executionId": "7a55da68-b8b1-4db7-a3a7-7c4aeca485e4",
+        "chatSessionId": "sess_e84c383b-7341-48ce-9f01-e15d61a4c4f8",
+        "timestamp": 1797085725701
+      }
+    ],
+    "3.3 `src/test/contrast.ts` 대비 계산 순수 함수 작성": [
+      {
+        "executionId": "225b7a1b-94a0-4fdb-a35b-80b960c5a4cb",
+        "chatSessionId": "sess_d7255f3e-4c42-412b-a383-35b7dedf4a6d",
+        "timestamp": 1797085991052
+      },
+      {
+        "executionId": "225b7a1b-94a0-4fdb-a35b-80b960c5a4cb",
+        "chatSessionId": "sess_d7255f3e-4c42-412b-a383-35b7dedf4a6d",
+        "timestamp": 1797086031864
+      }
+    ],
+    "3. 테마 토큰, 허용 색상 조합, 대비 검증": [
+      {
+        "executionId": "225b7a1b-94a0-4fdb-a35b-80b960c5a4cb",
+        "chatSessionId": "sess_d7255f3e-4c42-412b-a383-35b7dedf4a6d",
+        "timestamp": 1797086031934
+      }
+    ],
+    "3.4 대비 전수 테스트 작성 (`src/test/contrast.test.ts`)": [
+      {
+        "executionId": "85309a09-ee97-4a63-8cd7-907acbc3b5ff",
+        "chatSessionId": "sess_b869e52d-6dae-4732-858b-6709e036c3aa",
+        "timestamp": 1797086345868
+      },
+      {
+        "executionId": "85309a09-ee97-4a63-8cd7-907acbc3b5ff",
+        "chatSessionId": "sess_b869e52d-6dae-4732-858b-6709e036c3aa",
+        "timestamp": 1797086390491
+      }
+    ],
+    "3.5 `theme.ts`와 `index.css` 토큰 일치 단위 테스트 작성": [
+      {
+        "executionId": "36c2dcae-242b-4613-bb40-ee821d8e65ee",
+        "chatSessionId": "sess_7824e9f5-3214-4afe-93f9-3bf5b145584e",
+        "timestamp": 1797086497777
+      },
+      {
+        "executionId": "36c2dcae-242b-4613-bb40-ee821d8e65ee",
+        "chatSessionId": "sess_7824e9f5-3214-4afe-93f9-3bf5b145584e",
+        "timestamp": 1797086551276
+      }
+    ],
+    "4.1 `src/routes.ts` 작성": [
+      {
+        "executionId": "d85a872b-942c-49b3-871d-35a2ec8e28a7",
+        "chatSessionId": "sess_f7d55961-dc9d-46dd-9cc5-83045f72e292",
+        "timestamp": 1797087700020
+      },
+      {
+        "executionId": "d85a872b-942c-49b3-871d-35a2ec8e28a7",
+        "chatSessionId": "sess_f7d55961-dc9d-46dd-9cc5-83045f72e292",
+        "timestamp": 1797087720375
+      }
+    ],
+    "4.2 `src/data/features.ts` 작성": [
+      {
+        "executionId": "efdbe0b1-d1e8-4d48-ba00-0fd4937ba70f",
+        "chatSessionId": "sess_2a70b99c-8e76-4c2e-949e-9e8f0f129b69",
+        "timestamp": 1797087844255
+      },
+      {
+        "executionId": "efdbe0b1-d1e8-4d48-ba00-0fd4937ba70f",
+        "chatSessionId": "sess_2a70b99c-8e76-4c2e-949e-9e8f0f129b69",
+        "timestamp": 1797087874115
+      }
+    ],
+    "4.3 `src/lib/layout.ts`에 `computeGridMetrics` 작성": [
+      {
+        "executionId": "a27a06e3-b078-4260-8ba8-18a4abb19a6f",
+        "chatSessionId": "sess_f6738f54-be65-4c09-bbbe-8474c9fb00f5",
+        "timestamp": 1797088280032
+      },
+      {
+        "executionId": "a27a06e3-b078-4260-8ba8-18a4abb19a6f",
+        "chatSessionId": "sess_f6738f54-be65-4c09-bbbe-8474c9fb00f5",
+        "timestamp": 1797088336127
+      }
+    ],
+    "4. 라우트, 데이터, 레이아웃 순수 함수": [
+      {
+        "executionId": "a27a06e3-b078-4260-8ba8-18a4abb19a6f",
+        "chatSessionId": "sess_f6738f54-be65-4c09-bbbe-8474c9fb00f5",
+        "timestamp": 1797088336249
+      }
+    ],
+    "4.4 그리드 면적 비율 전수 테스트 작성 (`src/test/layout.test.ts`)": [
+      {
+        "executionId": "d962d06c-e11e-4b88-a1ab-fddb51d8223c",
+        "chatSessionId": "sess_5289b825-fc39-48d4-a8ae-438411f37ad0",
+        "timestamp": 1797088556416
+      },
+      {
+        "executionId": "d962d06c-e11e-4b88-a1ab-fddb51d8223c",
+        "chatSessionId": "sess_5289b825-fc39-48d4-a8ae-438411f37ad0",
+        "timestamp": 1797088594422
+      }
+    ],
+    "4.5 `routes.ts`, `features.ts` 단위 테스트 작성 (`src/test/data.test.ts`)": [
+      {
+        "executionId": "959fb1df-1466-4300-9b86-5505539a69ee",
+        "chatSessionId": "sess_c9422f3a-37d4-4e99-a945-5b819931ed92",
+        "timestamp": 1797088676675
+      },
+      {
+        "executionId": "959fb1df-1466-4300-9b86-5505539a69ee",
+        "chatSessionId": "sess_c9422f3a-37d4-4e99-a945-5b819931ed92",
+        "timestamp": 1797088732583
+      }
+    ],
+    "5. Checkpoint - 테마와 데이터 계층 확인": [
+      {
+        "executionId": "310c2f84-8e4f-48a8-87ef-db98d3fe9cc1",
+        "chatSessionId": "sess_1423e49a-389f-43b3-bf72-3a061189f014",
+        "timestamp": 1797088839049
+      },
+      {
+        "executionId": "310c2f84-8e4f-48a8-87ef-db98d3fe9cc1",
+        "chatSessionId": "sess_1423e49a-389f-43b3-bf72-3a061189f014",
+        "timestamp": 1797088861761
+      }
+    ],
+    "6.1 `CardFrame` 구현 (`src/components/CardFrame.tsx`)": [
+      {
+        "executionId": "5d1c9b6e-24ee-4e6e-b842-57e02fd7f858",
+        "chatSessionId": "sess_04b23f97-2c6f-4b84-8319-01f207a4972e",
+        "timestamp": 1797088941125
+      },
+      {
+        "executionId": "5d1c9b6e-24ee-4e6e-b842-57e02fd7f858",
+        "chatSessionId": "sess_04b23f97-2c6f-4b84-8319-01f207a4972e",
+        "timestamp": 1797088981503
+      }
+    ],
+    "6.2 `CardArt` 구현 (`src/components/CardArt.tsx`)": [
+      {
+        "executionId": "ba306045-c0ec-472b-90ce-f0c21f49e185",
+        "chatSessionId": "sess_1cda8f84-0e54-45be-b093-12f9d2d36181",
+        "timestamp": 1797089084597
+      },
+      {
+        "executionId": "ba306045-c0ec-472b-90ce-f0c21f49e185",
+        "chatSessionId": "sess_1cda8f84-0e54-45be-b093-12f9d2d36181",
+        "timestamp": 1797089111911
+      }
+    ],
+    "6.3 `MotionBoundary` 구현 (`src/components/MotionBoundary.tsx`)": [
+      {
+        "executionId": "9a6d897d-b7cd-48ee-a1f3-fcf39e698ff1",
+        "chatSessionId": "sess_0b9753a1-7570-4d67-98ad-30ced9a873be",
+        "timestamp": 1797089265301
+      },
+      {
+        "executionId": "9a6d897d-b7cd-48ee-a1f3-fcf39e698ff1",
+        "chatSessionId": "sess_0b9753a1-7570-4d67-98ad-30ced9a873be",
+        "timestamp": 1797089285826
+      }
+    ],
+    "6.4 `Header`, `Navigation`, `MobileMenu` 구현": [
+      {
+        "executionId": "f774a9d5-f63b-4026-bc20-628300c3e29e",
+        "chatSessionId": "sess_45688597-f168-41e5-940d-376b90495090",
+        "timestamp": 1797089344050
+      },
+      {
+        "executionId": "f774a9d5-f63b-4026-bc20-628300c3e29e",
+        "chatSessionId": "sess_45688597-f168-41e5-940d-376b90495090",
+        "timestamp": 1797089399303
+      }
+    ],
+    "6.5 `Footer` 구현 (`src/components/Footer.tsx`)": [
+      {
+        "executionId": "61ba7b44-1189-4a72-bd19-8d938c4a8e0b",
+        "chatSessionId": "sess_1496af19-fa6e-4d21-9426-c4b925a10429",
+        "timestamp": 1797089493373
+      },
+      {
+        "executionId": "61ba7b44-1189-4a72-bd19-8d938c4a8e0b",
+        "chatSessionId": "sess_1496af19-fa6e-4d21-9426-c4b925a10429",
+        "timestamp": 1797089513694
+      }
+    ],
+    "6.6 `EntryCard`와 네 Entry 래퍼 구현": [
+      {
+        "executionId": "8207090f-750d-45b7-80d0-ae1306655c83",
+        "chatSessionId": "sess_fb2d2e7f-370d-442b-8770-c030690c4ede",
+        "timestamp": 1797089627856
+      },
+      {
+        "executionId": "8207090f-750d-45b7-80d0-ae1306655c83",
+        "chatSessionId": "sess_fb2d2e7f-370d-442b-8770-c030690c4ede",
+        "timestamp": 1797089675444
+      },
+      {
+        "executionId": "9236dfd5-e4e9-4ff4-b029-aeb331ecb3bd",
+        "chatSessionId": "sess_ae12d334-7d39-4181-890d-67f860feeb1e",
+        "timestamp": 1797089734493
+      },
+      {
+        "executionId": "9236dfd5-e4e9-4ff4-b029-aeb331ecb3bd",
+        "chatSessionId": "sess_ae12d334-7d39-4181-890d-67f860feeb1e",
+        "timestamp": 1797089785995
+      }
+    ],
+    "6.7 `IntroSection` 구현 (`src/components/IntroSection.tsx`)": [
+      {
+        "executionId": "0454405b-d154-48a4-8628-b4fe1274bf9d",
+        "chatSessionId": "sess_1c3b9352-2269-44ab-9a41-29e792a5ec64",
+        "timestamp": 1797089929881
+      },
+      {
+        "executionId": "0454405b-d154-48a4-8628-b4fe1274bf9d",
+        "chatSessionId": "sess_1c3b9352-2269-44ab-9a41-29e792a5ec64",
+        "timestamp": 1797089964087
+      }
+    ],
+    "6. 공통 컴포넌트 구현": [
+      {
+        "executionId": "0454405b-d154-48a4-8628-b4fe1274bf9d",
+        "chatSessionId": "sess_1c3b9352-2269-44ab-9a41-29e792a5ec64",
+        "timestamp": 1797089964227
+      }
+    ],
+    "6.8 `Header` 테스트 작성 (`src/test/Header.test.tsx`)": [
+      {
+        "executionId": "96cc866d-e56c-4df3-bc8e-773cc66a8e00",
+        "chatSessionId": "sess_93f6fd18-1a2f-476c-9d08-eeec058a7435",
+        "timestamp": 1797090058845
+      },
+      {
+        "executionId": "96cc866d-e56c-4df3-bc8e-773cc66a8e00",
+        "chatSessionId": "sess_93f6fd18-1a2f-476c-9d08-eeec058a7435",
+        "timestamp": 1797090096071
+      }
+    ],
+    "6.9 `MotionBoundary`와 reduced motion 테스트 작성 (`src/test/motion.test.tsx`)": [
+      {
+        "executionId": "0b0e3bd1-a94c-4996-ade4-ea3c6f2bb13a",
+        "chatSessionId": "sess_cdf96553-232c-4de4-b292-b4693719aa36",
+        "timestamp": 1797090225125
+      },
+      {
+        "executionId": "0b0e3bd1-a94c-4996-ade4-ea3c6f2bb13a",
+        "chatSessionId": "sess_cdf96553-232c-4de4-b292-b4693719aa36",
+        "timestamp": 1797090259078
+      }
+    ],
+    "6.10 `EntryCard`와 Entry 래퍼 테스트 작성 (`src/test/EntryCard.test.tsx`)": [
+      {
+        "executionId": "ea5874c9-1197-448f-9613-7a26a50c49f3",
+        "chatSessionId": "sess_5847ae8a-afc8-4a31-b61e-509d84b91809",
+        "timestamp": 1797090543398
+      },
+      {
+        "executionId": "ea5874c9-1197-448f-9613-7a26a50c49f3",
+        "chatSessionId": "sess_5847ae8a-afc8-4a31-b61e-509d84b91809",
+        "timestamp": 1797090606377
+      }
+    ],
+    "6.11 `IntroSection` 테스트 작성 (`src/test/IntroSection.test.tsx`)": [
+      {
+        "executionId": "818ff8f1-5f2d-494f-b441-6c55d6e379de",
+        "chatSessionId": "sess_b5952a33-bca2-4ceb-bf07-f9c4c9b78b49",
+        "timestamp": 1797090959573
+      },
+      {
+        "executionId": "818ff8f1-5f2d-494f-b441-6c55d6e379de",
+        "chatSessionId": "sess_b5952a33-bca2-4ceb-bf07-f9c4c9b78b49",
+        "timestamp": 1797090996769
+      }
+    ],
+    "7. Checkpoint - 컴포넌트 계층 확인": [
+      {
+        "executionId": "136f6bc2-3cda-4ae4-bd4b-207da88f370e",
+        "chatSessionId": "sess_1cd7cc50-5044-4f37-b2ff-154e6b982fc6",
+        "timestamp": 1797091083282
+      },
+      {
+        "executionId": "136f6bc2-3cda-4ae4-bd4b-207da88f370e",
+        "chatSessionId": "sess_1cd7cc50-5044-4f37-b2ff-154e6b982fc6",
+        "timestamp": 1797091122269
+      }
+    ],
+    "8.1 페이지 컴포넌트 구현 (`MainPage`, `PlaceholderPage`, `NotFoundPage`, `RouteErrorPage`)": [
+      {
+        "executionId": "136f6bc2-3cda-4ae4-bd4b-207da88f370e",
+        "chatSessionId": "sess_1cd7cc50-5044-4f37-b2ff-154e6b982fc6",
+        "timestamp": 1797091127397
+      },
+      {
+        "executionId": "136f6bc2-3cda-4ae4-bd4b-207da88f370e",
+        "chatSessionId": "sess_1cd7cc50-5044-4f37-b2ff-154e6b982fc6",
+        "timestamp": 1797091210137
+      }
+    ],
+    "8.2 `RootLayout` 구현 (`src/layouts/RootLayout.tsx`)": [
+      {
+        "executionId": "136f6bc2-3cda-4ae4-bd4b-207da88f370e",
+        "chatSessionId": "sess_1cd7cc50-5044-4f37-b2ff-154e6b982fc6",
+        "timestamp": 1797091129485
+      },
+      {
+        "executionId": "136f6bc2-3cda-4ae4-bd4b-207da88f370e",
+        "chatSessionId": "sess_1cd7cc50-5044-4f37-b2ff-154e6b982fc6",
+        "timestamp": 1797091210864
+      }
+    ],
+    "8.3 `src/router.tsx` 구현": [
+      {
+        "executionId": "136f6bc2-3cda-4ae4-bd4b-207da88f370e",
+        "chatSessionId": "sess_1cd7cc50-5044-4f37-b2ff-154e6b982fc6",
+        "timestamp": 1797091214856
+      },
+      {
+        "executionId": "136f6bc2-3cda-4ae4-bd4b-207da88f370e",
+        "chatSessionId": "sess_1cd7cc50-5044-4f37-b2ff-154e6b982fc6",
+        "timestamp": 1797091252508
+      }
+    ],
+    "8.4 `App.tsx`와 `main.tsx` 연결": [
+      {
+        "executionId": "136f6bc2-3cda-4ae4-bd4b-207da88f370e",
+        "chatSessionId": "sess_1cd7cc50-5044-4f37-b2ff-154e6b982fc6",
+        "timestamp": 1797091256420
+      },
+      {
+        "executionId": "136f6bc2-3cda-4ae4-bd4b-207da88f370e",
+        "chatSessionId": "sess_1cd7cc50-5044-4f37-b2ff-154e6b982fc6",
+        "timestamp": 1797091291423
+      }
+    ],
+    "8. 페이지, 라우터, 레이아웃, 앱 연결": [
+      {
+        "executionId": "136f6bc2-3cda-4ae4-bd4b-207da88f370e",
+        "chatSessionId": "sess_1cd7cc50-5044-4f37-b2ff-154e6b982fc6",
+        "timestamp": 1797091291552
+      }
+    ],
+    "9. Checkpoint - 페이지와 라우팅 확인": [
+      {
+        "executionId": "136f6bc2-3cda-4ae4-bd4b-207da88f370e",
+        "chatSessionId": "sess_1cd7cc50-5044-4f37-b2ff-154e6b982fc6",
+        "timestamp": 1797091299619
+      },
+      {
+        "executionId": "136f6bc2-3cda-4ae4-bd4b-207da88f370e",
+        "chatSessionId": "sess_1cd7cc50-5044-4f37-b2ff-154e6b982fc6",
+        "timestamp": 1797091332257
+      }
+    ],
+    "11.1 `README.md` 끝에 `## ARCANA 실행 방법` 절 추가": [
+      {
+        "executionId": "136f6bc2-3cda-4ae4-bd4b-207da88f370e",
+        "chatSessionId": "sess_1cd7cc50-5044-4f37-b2ff-154e6b982fc6",
+        "timestamp": 1797091337284
+      },
+      {
+        "executionId": "136f6bc2-3cda-4ae4-bd4b-207da88f370e",
+        "chatSessionId": "sess_1cd7cc50-5044-4f37-b2ff-154e6b982fc6",
+        "timestamp": 1797091441617
+      }
+    ],
+    "11. README 실행 방법 추가": [
+      {
+        "executionId": "136f6bc2-3cda-4ae4-bd4b-207da88f370e",
+        "chatSessionId": "sess_1cd7cc50-5044-4f37-b2ff-154e6b982fc6",
+        "timestamp": 1797091441714
+      }
+    ],
+    "12.1 빌드·린트·테스트 실행과 금지 항목 점검": [
+      {
+        "executionId": "136f6bc2-3cda-4ae4-bd4b-207da88f370e",
+        "chatSessionId": "sess_1cd7cc50-5044-4f37-b2ff-154e6b982fc6",
+        "timestamp": 1797091447442
+      },
+      {
+        "executionId": "136f6bc2-3cda-4ae4-bd4b-207da88f370e",
+        "chatSessionId": "sess_1cd7cc50-5044-4f37-b2ff-154e6b982fc6",
+        "timestamp": 1797091588721
+      }
+    ],
+    "12. 최종 검증": [
+      {
+        "executionId": "136f6bc2-3cda-4ae4-bd4b-207da88f370e",
+        "chatSessionId": "sess_1cd7cc50-5044-4f37-b2ff-154e6b982fc6",
+        "timestamp": 1797091588844
+      }
+    ],
+    "13. 최종 Checkpoint - 전체 확인": [
+      {
+        "executionId": "136f6bc2-3cda-4ae4-bd4b-207da88f370e",
+        "chatSessionId": "sess_1cd7cc50-5044-4f37-b2ff-154e6b982fc6",
+        "timestamp": 1797091592908
+      },
+      {
+        "executionId": "136f6bc2-3cda-4ae4-bd4b-207da88f370e",
+        "chatSessionId": "sess_1cd7cc50-5044-4f37-b2ff-154e6b982fc6",
+        "timestamp": 1797091631753
+      }
+    ],
+    "8.5 라우터 전수 테스트 작성 (`src/test/router.test.tsx`)": [
+      {
+        "executionId": "72247eea-e918-42c1-a17b-e1e1435027f1",
+        "chatSessionId": "sess_ea0742e8-7f70-4333-a03a-f171e4ed0864",
+        "timestamp": 1797106081028
+      },
+      {
+        "executionId": "72247eea-e918-42c1-a17b-e1e1435027f1",
+        "chatSessionId": "sess_ea0742e8-7f70-4333-a03a-f171e4ed0864",
+        "timestamp": 1797106122875
+      }
+    ],
+    "8.6 `MainPage` 테스트 작성 (`src/test/MainPage.test.tsx`)": [
+      {
+        "executionId": "4b197f29-3c7f-432b-a32c-c91f8639f2f8",
+        "chatSessionId": "sess_dc60f623-9413-4554-8f58-bfef5816e8da",
+        "timestamp": 1797106655127
+      },
+      {
+        "executionId": "4b197f29-3c7f-432b-a32c-c91f8639f2f8",
+        "chatSessionId": "sess_dc60f623-9413-4554-8f58-bfef5816e8da",
+        "timestamp": 1797106786913
+      }
+    ],
+    "8.7 `PlaceholderPage`와 Fortune 테스트 작성 (`src/test/PlaceholderPage.test.tsx`)": [
+      {
+        "executionId": "ddab1b34-1874-4d4d-9553-3ed4a4e7a795",
+        "chatSessionId": "sess_6184443f-43ad-414b-ac80-468f57a0dce8",
+        "timestamp": 1797106925889
+      },
+      {
+        "executionId": "ddab1b34-1874-4d4d-9553-3ed4a4e7a795",
+        "chatSessionId": "sess_6184443f-43ad-414b-ac80-468f57a0dce8",
+        "timestamp": 1797106960396
+      }
+    ],
+    "10.1 접근성·의미 구조 테스트 작성 (`src/test/a11y.test.tsx`)": [
+      {
+        "executionId": "9510c076-08f1-4899-bd34-86a52c033e15",
+        "chatSessionId": "sess_55500417-6014-4b69-b63d-58872f623864",
+        "timestamp": 1797107069966
+      },
+      {
+        "executionId": "9510c076-08f1-4899-bd34-86a52c033e15",
+        "chatSessionId": "sess_55500417-6014-4b69-b63d-58872f623864",
+        "timestamp": 1797107132161
+      }
+    ],
+    "10. 접근성·의미 구조와 금지 항목 테스트": [
+      {
+        "executionId": "9510c076-08f1-4899-bd34-86a52c033e15",
+        "chatSessionId": "sess_55500417-6014-4b69-b63d-58872f623864",
+        "timestamp": 1797107132328
+      }
+    ],
+    "10.2 소스 규칙 검사 테스트 작성 (`src/test/sourceRules.test.ts`)": [
+      {
+        "executionId": "4c52058d-5f9c-419f-b79d-5b94fe9900ce",
+        "chatSessionId": "sess_8cd9b692-f663-430d-a53e-12b6557220e4",
+        "timestamp": 1797107245106
+      },
+      {
+        "executionId": "4c52058d-5f9c-419f-b79d-5b94fe9900ce",
+        "chatSessionId": "sess_8cd9b692-f663-430d-a53e-12b6557220e4",
+        "timestamp": 1797107280203
+      }
+    ]
+  }
+}

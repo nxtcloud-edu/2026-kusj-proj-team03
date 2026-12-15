@@ -1,0 +1,897 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "0.5 `template.test.ts`의 단언을 공개 리소스 기준으로 좁힘 (강도 유지)": [
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202594186
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202608156
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202637325
+      }
+    ],
+    "0.6 `guestPolicy.test.ts` 추가 (공개 리소스에 회원 요소 없음)": [
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202594274
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202643603
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202680186
+      }
+    ],
+    "0.7 `dependencyDirection.test.ts` 추가 (의존 방향: 신규 → 기존)": [
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202594350
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202686283
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202724614
+      }
+    ],
+    "0.8 `backend/package.json`에 의존성 3개 추가": [
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202594426
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202729976
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202761788
+      }
+    ],
+    "0.9 공유 계약과 한도 (순수 타입과 함수)": [
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202594510
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202768952
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202880102
+      }
+    ],
+    "0.10 공통 오류 응답 (`401/403/404/409/422` 확장)": [
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202594593
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202886148
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202944888
+      }
+    ],
+    "0.11 회원 요청 봉투 처리 복사와 동등성 테스트": [
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202594685
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202950888
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202998944
+      }
+    ],
+    "0.12 인증 주체 추출 (`MemberContext`)": [
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202594783
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797203004829
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797203044096
+      }
+    ],
+    "0.13 저장소 포트 인터페이스 (읽기, 쓰기, 삭제 실행자 분리)": [
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202594874
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797203051099
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797203126417
+      }
+    ],
+    "0.14 `InMemoryRecordStore` 코어와 결정적 스케줄러": [
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202594958
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797203133687
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797203303628
+      }
+    ],
+    "0.15 키 설계, 항목 매퍼, `RetentionPolicy`": [
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202595045
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797203311225
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797203432171
+      }
+    ],
+    "0.16 `DynamoRecordStore` 골격과 트랜잭션 취소 사유 해석": [
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202595123
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797203439023
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797203553433
+      }
+    ],
+    "1.1 동의 판정 함수 (처리별 요건표)": [
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202595216
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797203560015
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797203607440
+      }
+    ],
+    "1.2 읽기 포트 분리와 `listForPersonalization`의 동의 검증": [
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202595389
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797203614580
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797203768580
+      }
+    ],
+    "1.3 `META`, `TOMB`, `CONSENT#` 항목과 계정 상태 판정": [
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202595476
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797203775156
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797203873054
+      }
+    ],
+    "1.4 `setConsent` (첫 동의의 `META` 생성, 이력, 철회) 구현": [
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202595551
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797203881646
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797204285259
+      }
+    ],
+    "1.5 `GET /me`": [
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202595622
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797204292186
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797204490037
+      }
+    ],
+    "1.6 `PUT /me/consent/{kind}` (`storage`｜`analysis`, 철회의 `KEEP`)": [
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202595684
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797204496830
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797204659309
+      }
+    ],
+    "1.7 `MeFunction` 라우터와 핸들러 팩토리": [
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202595759
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797204667754
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797204845881
+      }
+    ],
+    "1.8 `putRecord` 공통 경로와 아키타입 기록 생성": [
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202595881
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797204855029
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797205083876
+      }
+    ],
+    "1.9 운세 기록 생성": [
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202595954
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797205091059
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797205150213
+      }
+    ],
+    "1.10 미션 기록 생성 (멱등, 초기 상태 `PROPOSED`, `version = 1`)": [
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202596031
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797205158394
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797205289387
+      }
+    ],
+    "1.11 `GET /me/records/{kind}` 목록과 `GET /me/records/{kind}/{id}` 단건": [
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202596109
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797205296178
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797205934492
+      }
+    ],
+    "1.12 `DELETE /me/records/{kind}/{id}` 단건 삭제": [
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202596182
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797205940902
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797206203076
+      }
+    ],
+    "1.14 `GET /me/export` 내보내기": [
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202596254
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797206209833
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797206310143
+      }
+    ],
+    "1.15 `beginPurge`와 `DELETE /me/records/{kind}` (202)": [
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202596330
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797206318477
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797206588839
+      }
+    ],
+    "1.16 저장 동의 철회 `existingRecords: 'DELETE'`를 purge 흐름에 연결": [
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202596400
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797206596770
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797207123600
+      }
+    ],
+    "1.17 `PENDING` 작업 모델과 상태기계 (임대, 백오프, 반복 실패)": [
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202596478
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797207132522
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797207402967
+      }
+    ],
+    "1.18 `AccountDeletionFunction`의 purge 실행 (`runPurgeSlice`, `completePurge`)": [
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202596548
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797207411340
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797208017457
+      }
+    ],
+    "1.19 계정 삭제 실행 (`runAccountSlice`: 기록 → Cognito → 최종 정리 + `TOMB`) `[DEPLOY-HOLD: D-21]`": [
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202596613
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797208026816
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797208973324
+      }
+    ],
+    "1.20 `requestAccountDeletion`과 `DELETE /me/account`": [
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202596678
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797208981178
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797209196661
+      }
+    ],
+    "1.21 삭제 상태 차단 테스트 (T-02)": [
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202596750
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797209204004
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797209323667
+      }
+    ],
+    "1.22 쓰기 경로 정적 테스트와 경쟁 테스트 (T-01)": [
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202596823
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797209331749
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797209688780
+      }
+    ],
+    "1.23 사용자 격리 테스트 (계정 A와 B)": [
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202596890
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797209695519
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797209963596
+      }
+    ],
+    "1.24 동의 시나리오 테스트 (저장 동의와 AI 분석 동의의 구별)": [
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202596953
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797209971612
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797210137437
+      }
+    ],
+    "1.25 로그 안전성 테스트 (회원 핸들러 전 경로)": [
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202597102
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797210144654
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797210258172
+      }
+    ],
+    "1.26 DynamoDB 테이블과 상태 있는 리소스 보호": [
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202597185
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797210266931
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797210335910
+      }
+    ],
+    "1.27 Cognito 사용자 풀과 클라이언트, Hosted UI 도메인": [
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202597254
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797210345073
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797210431464
+      }
+    ],
+    "1.28 `MemberApi`(HTTP API)와 JWT Authorizer, `MeFunction`과 그 역할": [
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202597335
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797210443636
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797210900437
+      }
+    ],
+    "1.29 `AccountDeletionFunction`, 역할, EventBridge 1시간 규칙, 경보": [
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202597406
+      },
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797210911330
+      }
+    ],
+    "1.30 회원 템플릿 단언 마무리와 `verifyBuild` 명세 등록": [
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202597481
+      }
+    ],
+    "2.4 `buildActivitySummary` (순수 함수)": [
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202597552
+      }
+    ],
+    "2.5 개인화 입력 읽기 (`listForPersonalization(RULE_PERSONALIZATION)`)": [
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202597627
+      }
+    ],
+    "2.6 `RecommendationStrategy` 계약과 `RuleStrategy` 틀": [
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202597704
+      }
+    ],
+    "2.7 `excludeCardIds` 검증과 처리": [
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202597772
+      }
+    ],
+    "2.9 `POST /me/recommendations` 라우트": [
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202597849
+      }
+    ],
+    "2.10 추천 경로의 동의 구별 테스트와 정적 접근 테스트": [
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202597925
+      }
+    ],
+    "3.1 AI 경로의 포트 주입과 권한 경계 타입": [
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202598002
+      }
+    ],
+    "3.2 `buildMemberPrompt`와 프롬프트 데이터 영역 격리": [
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202598067
+      }
+    ],
+    "4.1 `config.ts` 확장과 `.env.example` 이름 추가": [
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202598139
+      }
+    ],
+    "4.2 `sourceRules.test.ts` 규칙 확장 (**수정 예외 2**)": [
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202598208
+      }
+    ],
+    "4.3 PKCE 값 생성 (`pkce.ts`)": [
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202598283
+      }
+    ],
+    "4.4 임시 값 저장 (`pkceStore.ts`)": [
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202598345
+      }
+    ],
+    "4.5 인증 클라이언트 (`authClient.ts`)": [
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202598406
+      }
+    ],
+    "4.6 `MemberSession` 컨텍스트 (메모리 전용)": [
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202598483
+      }
+    ],
+    "4.7 회원 API 클라이언트 (`memberClient.ts`)": [
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202598553
+      }
+    ],
+    "4.8 콜백 페이지와 라우트": [
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202598627
+      }
+    ],
+    "4.10 계정 화면 골격 (`AccountPage`)과 라우트": [
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202598696
+      }
+    ],
+    "4.12 기록 조회 UI (종류별, 기간별, 빈 상태)": [
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202598773
+      }
+    ],
+    "4.13 내보내기 UI": [
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202598846
+      }
+    ],
+    "4.14 단건·대량 삭제 UI와 purge 진행 표시": [
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202598921
+      }
+    ],
+    "4.15 계정 삭제 UI `[DEPLOY-HOLD: D-21]`": [
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202599006
+      }
+    ],
+    "4.19 안내 문구와 일반 오류 화면": [
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202599074
+      }
+    ],
+    "4.20 모바일·데스크톱·접근성·reduced motion 점검": [
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202599158
+      }
+    ],
+    "5.1 백엔드 전체 테스트와 타입 검사": [
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202599232
+      }
+    ],
+    "5.2 프런트엔드 전체 검증": [
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202599307
+      }
+    ],
+    "5.3 공개 `/report` 회귀 모음": [
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202599379
+      }
+    ],
+    "5.6 삭제·purge 동시성 속성 테스트 (T-01 ~ T-11)": [
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202599451
+      }
+    ],
+    "5.7 빌드, 템플릿, 함수 번들 검증 (로컬, AWS 불필요)": [
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202599515
+      }
+    ],
+    "5.8 AWS 배포 전 체크리스트 문서": [
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202599588
+      }
+    ],
+    "5.9 배포 후 수동 검증 목록 작성 (실행은 승인 후)": [
+      {
+        "executionId": "e367e10e-a911-4fc0-9f6d-18cefef0dbfb",
+        "chatSessionId": "sess_f72bfebe-5aa0-465d-851a-58d4384ca056",
+        "timestamp": 1797202599658
+      }
+    ]
+  }
+}

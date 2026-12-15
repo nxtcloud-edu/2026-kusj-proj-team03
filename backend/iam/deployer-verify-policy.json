@@ -1,0 +1,23 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadFoundationModelMetadata",
+      "Effect": "Allow",
+      "Action": "bedrock:GetFoundationModel",
+      "Resource": "arn:aws:bedrock:us-east-1::foundation-model/<MODEL_ID>"
+    },
+    {
+      "Sid": "ReadFoundationModelAvailabilityNoResourceLevel",
+      "Effect": "Allow",
+      "Action": "bedrock:GetFoundationModelAvailability",
+      "Resource": "*"
+    },
+    {
+      "Sid": "SmokeInvokeFoundationModel",
+      "Effect": "Allow",
+      "Action": "bedrock:InvokeModel",
+      "Resource": "arn:aws:bedrock:us-east-1::foundation-model/<MODEL_ID>"
+    }
+  ]
+}

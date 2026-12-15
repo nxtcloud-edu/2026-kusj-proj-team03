@@ -1,0 +1,24 @@
+# ARCANA API 서버 (EC2). /etc/systemd/system/arcana-api.service 로 복사해서 쓴다.
+# 설정 값은 /etc/arcana-api.env 에 둔다(backend/deploy/README.md 참고). 비밀 값은 없다.
+[Unit]
+Description=ARCANA API gateway (S3 frontend -> EC2 -> Lambda)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ec2-user
+WorkingDirectory=/home/ec2-user/project/2026-kusj-proj-team03/backend
+EnvironmentFile=/etc/arcana-api.env
+ExecStart=/home/ec2-user/.nvm/versions/node/v22.21.1/bin/node build/apiServer.mjs
+Restart=on-failure
+RestartSec=3
+
+# 최소 권한: 새 권한 획득 금지, 홈 디렉터리 쓰기 금지(읽기만), 임시 디렉터리 분리
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+
+[Install]
+WantedBy=multi-user.target
