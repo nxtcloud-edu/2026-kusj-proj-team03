@@ -1,0 +1,195 @@
+"""TAROT.GG public HTML release. Scoped to the owner's existing lab S3 bucket.
+No shell functions, Lambda invocation, API calls to the application, RDS access, policy or ACL changes.
+Usage: python3 ~/tarot26.zip --apply    | --status | --check
+"""
+import base64,concurrent.futures,hashlib,json,os,re,shutil,subprocess,sys,tempfile,time,zipfile
+from pathlib import Path
+from urllib.request import build_opener,HTTPRedirectHandler,Request
+from urllib.error import HTTPError
+
+ZIP=Path(sys.argv[0]).resolve()
+REGION='us-east-1'
+BUCKET=os.environ.get('TAROT_WEBSITE_BUCKET','')
+OWNER=os.environ.get('TAROT_AWS_ACCOUNT_ID','')
+USER=os.environ.get('TAROT_AWS_USER','')
+WEB="http://"+BUCKET+".s3-website-us-east-1.amazonaws.com/"
+REST="https://"+BUCKET+".s3.us-east-1.amazonaws.com/"
+IMAGES="tarot-gg/releases/0f160b9d413317ccedcf06f6/"
+EXPECTED="@HASH@"
+MANIFEST="@MANIFEST@"
+ALT="tarot-gg/public/"+EXPECTED[:16]+"/index.html"
+class Stop(Exception):pass
+def log(*s):print(*s,flush=True)
+def require(x,e):
+    if not x:raise Stop(e)
+def digest(b):return hashlib.sha256(b).hexdigest()
+
+def verify():
+    with zipfile.ZipFile(ZIP) as z:
+        blob=z.read('site/index.html')
+        raw=z.read('site/images.json')
+    require(digest(blob)==EXPECTED and digest(raw)==MANIFEST,'ARCHIVE_HASH')
+    data=json.loads(raw)
+    names={'intro-bg.jpg','card-back.svg'}|{'characters/'+c+'.jpg' for c in ('love','money','career','daily')}|{'cards/'+str(k)+'.jpg' for k in range(78)}
+    require(set(data)==names and all(0<n<3000000 and re.fullmatch('[0-9a-f]{64}',h) for n,h in data.values()),'IMAGES')
+    require(IMAGES.encode() in blob and b"connect-src 'none'" in blob and b'<title>TAROT.GG' in blob,'HTML_CHECK')
+    require(not re.search(rb'(?i)gemini|/api/|nova-readings|localhost|127\.0\.0\.1|DB_PASSWORD|API_KEY|\.rds\.amazonaws|\.lambda-url\.|fetch\(|XMLHttpRequest',blob),'PRIVATE_REF')
+    script=re.findall(rb'<script type="module">(.*?)</script>',blob,re.S)
+    require(len(script)==1 and base64.b64encode(hashlib.sha256(script[0]).digest()) in blob,'CSP_HASH')
+    log('BUILD_OK · TAROT.GG · 카드 78장 · 점술가 4명 · 공개본은 브라우저 안에서 동작')
+    return blob,data
+
+def cli(cmd):
+    require(cmd[0:2] in (['sts','get-caller-identity'],['s3api','get-bucket-website'],['s3api','put-bucket-website'],['s3api','put-object']),'OP')
+    if cmd[0]=='s3api':cmd=cmd+['--bucket',BUCKET,'--expected-bucket-owner',OWNER]
+    try:
+        r=subprocess.run(['aws',*cmd,'--region',REGION,'--output','json','--no-cli-pager','--cli-connect-timeout','7','--cli-read-timeout','22'],capture_output=True,timeout=55)
+    except subprocess.TimeoutExpired:return 'TIMEOUT',None
+    if r.returncode:
+        m=re.search(rb'\(([A-Za-z0-9.]+)\) when calling',r.stderr)
+        return (m[1].decode() if m else ('TIMEOUT' if b'timeout' in r.stderr.lower() else 'CLI_ERROR')),None
+    return 'OK',json.loads(r.stdout or b'{}')
+
+def identity():
+    require(re.fullmatch(r'[0-9]{12}',OWNER),'SET_TAROT_AWS_ACCOUNT_ID')
+    require(re.fullmatch(r'[a-z0-9][a-z0-9-]{1,58}',USER),'SET_TAROT_AWS_USER')
+    require(BUCKET==USER+'-s3','CHECK_TAROT_WEBSITE_BUCKET')
+    require(shutil.which('aws'),'AWS_CLI_MISSING')
+    os.environ.update(AWS_MAX_ATTEMPTS='2',AWS_PAGER='',AWS_IGNORE_CONFIGURED_ENDPOINT_URLS='true',AWS_CLI_AUTO_PROMPT='off')
+    rc,d=cli(['sts','get-caller-identity'])
+    require(rc=='OK','STS_'+rc)
+    require(d.get('Account')==OWNER and d.get('Arn')=='arn:aws:iam::'+OWNER+':user/'+USER,'WRONG_ACCOUNT')
+    log('ACCOUNT_OK ·',USER,REGION,BUCKET)
+
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self,*args):return None
+
+def get(url,limit):
+    require(url.startswith((REST,WEB)),'UNEXPECTED_HOST')
+    for attempt in range(2):
+        try:
+            with build_opener(NoRedirect()).open(Request(url,headers={'Cache-Control':'no-cache','Accept-Encoding':'identity'}),timeout=9) as r:
+                return r.status,r.read(limit+1),r.headers.get_content_type()
+        except HTTPError as e:
+            code=e.code
+            e.close()
+            if code<500 or attempt: return code,b'',''
+        except (OSError,ValueError):
+            if attempt:return 0,b'',''
+        time.sleep(0.5)
+    return 0,b'',''
+
+def matches(url,blob):
+    rc,b,kind=get(url,len(blob))
+    return rc==200 and b==blob and kind=='text/html'
+def assets(host,data):
+    def verify_one(k):
+        size,sha=data[k]
+        rc,b,typ=get(host+IMAGES+k,size)
+        return rc==200 and len(b)==size and digest(b)==sha
+    require(verify_one("card-back.svg"),"PUBLIC_CARD_BACK_UNAVAILABLE")
+    keys=sorted(set(data)-{"card-back.svg"})
+    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+        ok=all(pool.map(verify_one,keys))
+    require(ok,"PUBLIC_IMAGE_MISMATCH")
+    log("ASSETS_OK · 기존 이미지 84개 공개 읽기 및 SHA-256 일치")
+def website():
+    state,w=cli(['s3api','get-bucket-website'])
+    if state=='NoSuchWebsiteConfiguration':return 'absent','index.html'
+    if state in ('AccessDenied','AccessDeniedException','403'):return 'unknown','index.html'
+    require(state=='OK','GET_WEBSITE_'+state)
+    if w.get('RedirectAllRequestsTo') or w.get('RoutingRules'):return 'routed','index.html'
+    suffix=(w.get('IndexDocument') or {}).get('Suffix','')
+    if not re.fullmatch('[a-zA-Z0-9][a-zA-Z0-9._-]{0,79}[.]html?',suffix):return 'routed','index.html'
+    return 'active',suffix
+def put_new(key,blob):
+    require(re.fullmatch(r'(?:tarot/|tarot-gg/public/[0-9a-f]{16}/)?[a-zA-Z0-9._-]{1,80}\.html?',key),'KEY')
+    with tempfile.TemporaryDirectory() as d:
+        f=Path(d)/'index.html'
+        f.write_bytes(blob)
+        status,_=cli(['s3api','put-object','--key',key,'--body',str(f),'--if-none-match','*',
+                    '--checksum-algorithm','SHA256','--checksum-sha256',base64.b64encode(hashlib.sha256(blob).digest()).decode(),
+                    '--content-type','text/html; charset=utf-8','--cache-control','no-cache'])
+    if status=='OK':log('UPLOADED ·',key);return True
+    if status in ('412','PreconditionFailed','ConditionalRequestConflict','409','AccessDenied','AccessDeniedException','403','TIMEOUT'):
+        if matches(REST+key,blob):return True
+        log('PRESERVED ·',key,'·',status);return False
+    raise Stop('PUT_'+status)
+def enable_if_missing():
+    state,suffix=website()
+    if state!='absent':return state=='active' and suffix=='index.html'
+    rc,_=cli(['s3api','put-bucket-website','--website-configuration',json.dumps({'IndexDocument':{'Suffix':'index.html'}},separators=(',',':'))])
+    if rc!='OK':log('WEBSITE_SETTING ·',rc);return False
+    log('WEBSITE_ENABLED · index.html · 버킷 권한 변경 없음')
+    return True
+
+def publish(blob,data,apply):
+    state,suffix=website()
+    log("WEBSITE ·",state,"· 기존 문서와 버킷 정책 보존")
+    # Never replace a pre-existing home page. If the website has redirects,
+    # leave all of its routing and content alone and use a unique REST URL.
+    options=[(suffix,''),('tarot/'+suffix,'tarot/')]
+    if state=='unknown':
+        root_status,root,_=get(WEB,len(blob))
+        if root_status==200 and root==blob: options=options[:1]
+        elif root_status!=404:options=options[1:]
+        if root_status==404 and get(WEB+IMAGES+'card-back.svg',2000)[0]!=200:options=[]
+    elif state=='routed':options=[]
+    options.append((ALT,ALT))
+    if not apply:
+        for key,route in options:
+            if matches(WEB+route,blob):
+                assets(WEB,data);log('TAROT26_ONLINE',WEB+route);return
+            if matches(REST+key,blob):
+                assets(REST,data);log('REST_OK',REST+key);return
+        raise Stop('NOT_VERIFIED')
+    # Only rely on pre-existing publicly readable images. Nothing private
+    # is fetched with an authenticated request and no access policy is changed.
+    assets(REST,data)
+    if state=='active':
+        home,existing,_=get(WEB,len(blob))
+        if home==200 and existing!=blob:
+            log('HOME_PRESERVED · 기존 첫 화면 유지')
+            options=options[1:]
+        elif home in (301,302,307,308):options=options[1:]
+    for key,route in options:
+        if not matches(REST+key,blob) and not put_new(key,blob):continue
+        if not matches(REST+key,blob):
+            log('VERIFY_PENDING ·',key)
+            if state=='active' and matches(WEB+route,blob):
+                assets(WEB,data);log('TAROT26_ONLINE',WEB+route);return
+            continue
+        wait=state=='absent' and key!=ALT and enable_if_missing()
+        if not wait and state in ('absent','routed'):
+            log('REST_OK',REST+key);return
+        for delay in ([0,2,4,7,10] if wait else [0,2]):
+            if delay:time.sleep(delay)
+            if matches(WEB+route,blob):
+                try:assets(WEB,data)
+                except Stop:break
+                log('TAROT26_ONLINE',WEB+route)
+                log('S3_REST_HTTPS',REST+key)
+                return
+        # A different suffix or delayed website configuration must not cause
+        # extra copies, and the verified REST document remains usable.
+        if matches(WEB+key,blob):
+            try:assets(WEB,data)
+            except Stop:pass
+            else:
+                log('TAROT26_ONLINE',WEB+key);log('S3_REST_HTTPS',REST+key);return
+        log('REST_OK',REST+key)
+        log('웹사이트 주소 재확인 · python3 ~/tarot26.zip --status')
+        return
+    raise Stop('NO_WRITABLE_PUBLIC_PATH · 버킷 정책 유지')
+def main():
+    opts=sys.argv[1:] or ['--check']
+    require(len(opts)==1 and opts[0] in ('--check','--apply','--status'),'MODE')
+    blob,data=verify()
+    if opts[0]=='--check':return
+    identity()
+    publish(blob,data,opts[0]=='--apply')
+if __name__=='__main__':
+    try:main()
+    except Stop as e:log('STOP',str(e));sys.exit(1)
+    except KeyboardInterrupt:log('중단됨 · --status 명령으로 확인');sys.exit(1)
+    except Exception as e:log('STOP',type(e).__name__);sys.exit(1)

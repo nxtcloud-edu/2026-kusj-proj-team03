@@ -1,0 +1,14 @@
+{
+  "$id": "tarot-gg/reading-v1",
+  "title": "AI 타로 해석 결과 공통 규격 (readings.ai_note 컬럼에 JSON 문자열로 저장)",
+  "description": "Gemini Lambda와 Bedrock(Nova) Lambda가 같은 모양으로 저장한다. 모델이 바뀌어도 프론트엔드와 백엔드는 이 규격만 알면 된다.",
+  "type": "object",
+  "required": ["version", "reading", "advice", "keywords", "model"],
+  "properties": {
+    "version": { "const": 1 },
+    "reading": { "type": "string", "maxLength": 2000, "description": "해석 본문" },
+    "advice": { "type": "string", "maxLength": 400, "description": "지금 할 수 있는 행동 한 가지" },
+    "keywords": { "type": "array", "maxItems": 5, "items": { "type": "string", "maxLength": 40 } },
+    "model": { "type": "string", "description": "실제로 호출한 모델 ID (예: gemini-3.1-flash-lite, amazon.nova-lite-v1:0, mock-gemini)" }
+  }
+}

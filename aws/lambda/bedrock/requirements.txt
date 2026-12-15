@@ -1,0 +1,5 @@
+# Runtime dependencies. Deploy pymysql as a Lambda Layer (lambda/layers/pymysql), not inside the function ZIP.
+# boto3/botocore ship with the Lambda Python runtime; install them here only for local development and tests.
+pymysql==1.1.2
+boto3>=1.35
+pytest>=8

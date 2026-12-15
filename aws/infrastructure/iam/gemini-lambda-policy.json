@@ -1,0 +1,14 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadOwnSecrets",
+      "Effect": "Allow",
+      "Action": "secretsmanager:GetSecretValue",
+      "Resource": [
+        "arn:aws:secretsmanager:REGION:ACCOUNT_ID:secret:tarot-gg-prod/mysql-worker-XXXXXX",
+        "arn:aws:secretsmanager:REGION:ACCOUNT_ID:secret:tarot-gg-prod/gemini-api-key-XXXXXX"
+      ]
+    }
+  ]
+}
